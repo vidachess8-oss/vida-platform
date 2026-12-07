@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upcoming Events | Vida Strategic Chess Centre</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#F5F6FA;color:#222;font-family:Arial,sans-serif}
+a{text-decoration:none}
+.topbar{background:#0A1B4D;color:#fff;padding:24px 30px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:24px;font-weight:bold}
+.topbar nav{display:flex;gap:28px}
+.topbar nav a{color:#fff;font-size:16px;font-weight:bold}
+.nav-dropdown{position:relative;display:inline-block}
+.nav-dropdown summary{color:#fff;font-size:16px;font-weight:bold;cursor:pointer;list-style:none}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.nav-dropdown summary::after{content:" \25BE";font-size:12px}
+.nav-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:150px;background:#0A1B4D;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:100}
+.nav-dropdown[open] .nav-dropdown-menu{display:block}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
+.nav-dropdown-menu a{display:block;color:#fff;font-size:14px;padding:10px 12px;border-radius:5px}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#23477F;color:#fff}
+main{max-width:1000px;margin:80px auto;padding:0 20px}
+h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
+.upcoming-events-list{display:grid;gap:20px}
+.event-card{background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.event-card h2{color:#0A1B4D;font-size:22px;margin-bottom:12px}
+.event-card a{display:inline-block;background:#0A1B4D;color:#fff;font-weight:bold;padding:12px 18px;border-radius:6px}
+.event-card a:hover,.event-card a:focus-visible{background:#23477F}
+@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}main{margin:40px auto}h1{font-size:26px}.event-card{padding:20px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Vida Strategic Chess Centre</span>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a><a href="about.html">About</a><details class="nav-dropdown"><summary>Events</summary><div class="nav-dropdown-menu"><a href="past-events.html">Past Events</a><a href="upcoming-events.html" aria-current="page">Upcoming</a></div></details><a href="#">Classroom</a><a href="#">Contact Us</a><a href="#">Login</a>
+</nav>
+</header>
+<main>
+<h1>Upcoming Events</h1>
+<div class="upcoming-events-list">
+</div>
+</main>
+<script>
+document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
+  let pointerIsHovering = false;
+  const summary = dropdown.querySelector('summary');
+
+  dropdown.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    pointerIsHovering = true;
+    dropdown.open = true;
+  });
+  dropdown.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch') return;
+    pointerIsHovering = false;
+    dropdown.open = false;
+  });
+  summary.addEventListener('click', (event) => {
+    if (pointerIsHovering) {
+      event.preventDefault();
+      dropdown.open = true;
+    }
+  });
+});
+</script>
+</body>
+</html>
