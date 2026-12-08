@@ -58,6 +58,13 @@ p{font-size:18px;line-height:1.7;color:#444;margin-bottom:24px}
 .footer h4{color:#fff;font-size:15px;margin-bottom:15px;text-transform:uppercase}
 .footer-service{display:block;margin:10px 0;font-size:14px}
 .footer a{color:#DCE9FF;display:block;margin:10px 0;font-size:14px;text-decoration:none}
+.footer-events-dropdown{margin:10px 0}
+.footer-events-dropdown summary{color:#DCE9FF;font-size:14px;cursor:pointer;list-style:none}
+.footer-events-dropdown summary::-webkit-details-marker{display:none}
+.footer-events-dropdown summary::after{content:" \25BE";font-size:11px}
+.footer-events-dropdown summary:focus-visible{outline:2px solid #DCE9FF;outline-offset:3px}
+.footer-events-menu{padding-left:12px}
+.footer-events-menu a{margin:8px 0}
 .footer a.active{color:#fff;font-weight:bold}
 .copy{max-width:1100px;margin:30px auto 0;border-top:1px solid rgba(255,255,255,.2);padding-top:15px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .dashboard-label{position:absolute;top:110px;right:30px;display:flex;align-items:center;gap:6px;color:#87CEEB;font-size:16px;font-weight:bold;opacity:.8;pointer-events:none}
@@ -122,7 +129,7 @@ p{font-size:18px;line-height:1.7;color:#444;margin-bottom:24px}
 </div>
 <div class="footer-col">
 <h4>Quick Links</h4>
-<a href="index.html">Home</a><a href="about.html" class="active">About Us</a><a href="index.html#viewEventsDropdown">Events</a><a href="#">Gallery</a><a href="#" id="footerContactUs">Contact</a>
+<a href="index.html">Home</a><a href="about.html" class="active">About Us</a><details class="footer-events-dropdown"><summary>Events</summary><div class="footer-events-menu"><a href="past-events.html">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details><a href="gallery.html">Gallery</a><a href="#" id="footerContactUs">Contact</a>
 </div>
 <div class="footer-col">
 <h4>Our Services</h4>
@@ -130,7 +137,7 @@ p{font-size:18px;line-height:1.7;color:#444;margin-bottom:24px}
 </div>
 <div class="footer-col">
 <h4>Contact</h4>
-<p>+254 714 860461</p><p style="margin-top:10px">+254 727 466 258</p><p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:vidachess8@gmail.com">vidachess8@gmail.com</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
+<p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:vidachess8@gmail.com">vidachess8@gmail.com</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
 </div>
 </div>
 <div class="copy"><span>© 2026 Vida Strategic Chess Centre. All Rights Reserved.</span><span>Chess Transforming Lives</span></div>

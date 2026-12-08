@@ -29,6 +29,19 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 .event-card a{display:inline-block;background:#0A1B4D;color:#fff;font-weight:bold;padding:12px 18px;border-radius:6px}
 .event-card a:hover,.event-card a:focus-visible{background:#23477F}
 .back-home{display:inline-block;background:#23477F;color:#fff;padding:12px 20px;border-radius:6px;font-weight:bold;margin-top:24px}
+.contact-dialog{position:fixed;inset:0;margin:auto;width:min(900px,92vw);max-width:none;max-height:90vh;max-height:90dvh;padding:54px 24px 24px;border:0;border-radius:16px;background:#fff;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.3)}
+.contact-dialog::backdrop{background:rgba(5,15,40,.72)}
+.contact-dialog h2{text-align:center;font-size:32px;color:#0A1B4D;margin-bottom:24px}
+.dialog-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#0A1B4D;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.contact-card{background:#23477F;color:#fff;border-radius:12px;padding:24px}
+.contact-card h3{color:#fff;font-size:21px;margin-bottom:12px}
+.contact-card p{color:#fff;font-size:16px;line-height:1.7;margin-bottom:18px}
+.contact-button{width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center}
+.contact-button svg{width:30px;height:30px}
+.contact-details{text-align:center;margin-top:24px;color:#444;font-size:16px;line-height:1.8}
+.contact-details strong{color:#0A1B4D}
+.contact-details a{color:#23477F;font-weight:bold}
 .footer{background:#0A1B4D;color:#DCE9FF;padding:40px 20px 20px}
 .footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
 .footer-logo{display:flex;gap:10px;align-items:center;margin-bottom:12px}
@@ -38,6 +51,13 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 .footer h4{color:#fff;font-size:15px;margin-bottom:15px;text-transform:uppercase}
 .footer-service{display:block;margin:10px 0;font-size:14px}
 .footer a{color:#DCE9FF;display:block;margin:10px 0;font-size:14px}
+.footer-events-dropdown{margin:10px 0}
+.footer-events-dropdown summary{color:#DCE9FF;font-size:14px;cursor:pointer;list-style:none}
+.footer-events-dropdown summary::-webkit-details-marker{display:none}
+.footer-events-dropdown summary::after{content:" \25BE";font-size:11px}
+.footer-events-dropdown summary:focus-visible{outline:2px solid #DCE9FF;outline-offset:3px}
+.footer-events-menu{padding-left:12px}
+.footer-events-menu a{margin:8px 0}
 .footer a.active{color:#fff;font-weight:bold}
 .copy{max-width:1100px;margin:30px auto 0;border-top:1px solid rgba(255,255,255,.2);padding-top:15px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .dashboard-label{position:absolute;top:110px;right:30px;display:flex;align-items:center;gap:6px;color:#87CEEB;font-size:16px;font-weight:bold;opacity:.8;pointer-events:none}
@@ -49,6 +69,7 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 .whatsapp-float svg{width:32px;height:32px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
 @media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}main{margin:40px auto}h1{font-size:26px}.event-card{padding:20px}}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
 @media(max-width:800px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr}.copy{flex-direction:column}.dashboard-label{right:18px;top:105px}.floating-knight{right:18px;top:175px}.floating-rook{left:18px}}
 </style>
@@ -57,7 +78,7 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 <header class="topbar">
 <span class="brand">Vida Strategic Chess Centre</span>
 <nav aria-label="Main navigation">
-<a href="index.html">Home</a><a href="about.html">About</a><details class="nav-dropdown"><summary>Events</summary><div class="nav-dropdown-menu"><a href="past-events.html" aria-current="page">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details><a href="#">Classroom</a><a href="#">Contact Us</a><a href="#">Login</a>
+<a href="index.html">Home</a><a href="about.html">About</a><details class="nav-dropdown"><summary>Events</summary><div class="nav-dropdown-menu"><a href="past-events.html" aria-current="page">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details><a href="#">Classroom</a><a href="#" id="contactUsLink">Contact Us</a><a href="#">Login</a>
 </nav>
 </header>
 <main>
@@ -86,7 +107,7 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 </div>
 <div class="footer-col">
 <h4>Quick Links</h4>
-<a href="index.html">Home</a><a href="about.html">About Us</a><a href="index.html#viewEventsDropdown">Events</a><a href="#">Gallery</a><a href="#">Contact</a>
+<a href="index.html">Home</a><a href="about.html">About Us</a><details class="footer-events-dropdown"><summary>Events</summary><div class="footer-events-menu"><a href="past-events.html">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details><a href="gallery.html">Gallery</a><a href="#" id="footerContactUs">Contact</a>
 </div>
 <div class="footer-col">
 <h4>Our Services</h4>
@@ -94,7 +115,7 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 </div>
 <div class="footer-col">
 <h4>Contact</h4>
-<p>+254 714 860461</p><p style="margin-top:10px">+254 727 466 258</p><p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:vidachess8@gmail.com">vidachess8@gmail.com</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
+<p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:vidachess8@gmail.com">vidachess8@gmail.com</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
 </div>
 </div>
 <div class="copy"><span>© 2026 Vida Strategic Chess Centre. All Rights Reserved.</span><span>Chess Transforming Lives</span></div>
@@ -111,6 +132,30 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 </div>
 <div class="floating-chess-piece floating-knight" aria-hidden="true">♞</div>
 <div class="floating-chess-piece floating-rook" aria-hidden="true">♜</div>
+<dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+<button class="dialog-close" type="button" id="closeContactDialog" aria-label="Close contact details">&times;</button>
+<h2 id="contactDialogTitle">Contact Vida Chess</h2>
+<div class="contact-grid">
+<article class="contact-card">
+<h3>For Parents</h3>
+<p>Want your child to join Vida? We run fun, structured chess sessions for kids of all ages from 5-18 years. Beginners are also welcome.</p>
+<a class="contact-button" href="https://wa.me/254787336884?text=Hi%20Vida%20Chess!%20I%20want%20to%20join%20my%20child." target="_blank" rel="noopener" aria-label="Chat with Vida on WhatsApp for parent enquiries">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.2-4.4a8.2 8.2 0 1 1 15.5-3.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.9c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.5-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.4-.2-.9 0-1.6.3-2.1Z" fill="currentColor"/></svg>
+</a>
+</article>
+<article class="contact-card">
+<h3>For Schools</h3>
+<p>Want a chess programme in your school? We handle everything-coaches, curriculum, chess boards, and practice tournaments. Your school gets a ready-to-run club that parents love.</p>
+<a class="contact-button" href="https://wa.me/254787336884?text=Hi%20Vida%20Chess!%20I%20want%20a%20chess%20programme%20for%20our%20school." target="_blank" rel="noopener" aria-label="Chat with Vida on WhatsApp for school enquiries">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.2-4.4a8.2 8.2 0 1 1 15.5-3.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.9c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.5-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.4-.2-.9 0-1.6.3-2.1Z" fill="currentColor"/></svg>
+</a>
+</article>
+</div>
+<p class="contact-details"><strong>For any inquiries, contact us on:</strong><br>
++254 714 860461 &nbsp; +254 727 466 258<br>
+<strong>WhatsApp:</strong> +254 787 336 884<br>
+<strong>Email:</strong> <a href="mailto:vidachess8@gmail.com">vidachess8@gmail.com</a></p>
+</dialog>
 <script>
 document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
   let pointerIsHovering = false;
@@ -132,6 +177,20 @@ document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
       dropdown.open = true;
     }
   });
+});
+
+const contactDialog = document.getElementById('contactDialog');
+const closeContactDialog = document.getElementById('closeContactDialog');
+['contactUsLink', 'footerContactUs'].forEach((id) => {
+  const link = document.getElementById(id);
+  link?.addEventListener('click', (event) => {
+    event.preventDefault();
+    contactDialog.showModal();
+  });
+});
+closeContactDialog.addEventListener('click', () => contactDialog.close());
+contactDialog.addEventListener('click', (event) => {
+  if (event.target === contactDialog) contactDialog.close();
 });
 </script>
 </body>

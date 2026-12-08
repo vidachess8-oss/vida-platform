@@ -19,19 +19,38 @@ a{text-decoration:none}
 .nav-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:280px;background:#0A1B4D;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:100}
 .nav-dropdown[open] .nav-dropdown-menu{display:block}
 .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
-.hero-events-dropdown{position:relative;display:inline-block;text-align:left}
-.hero-events-dropdown summary{list-style:none;cursor:pointer}
-.hero-events-dropdown summary::-webkit-details-marker{display:none}
-.hero-events-dropdown summary::after{content:" \25BE";font-size:12px}
-.hero-events-dropdown .nav-dropdown-menu{top:100%}
-.hero-events-dropdown[open] .nav-dropdown-menu{display:block}
-.hero-events-dropdown:hover .nav-dropdown-menu,.hero-events-dropdown:focus-within .nav-dropdown-menu{display:block}
 .nav-dropdown-menu a{display:block;color:#fff;font-size:14px;padding:10px 12px;border-radius:5px}
 .nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#23477F;color:#fff}
-.hero{max-width:1100px;margin:0 auto;padding:60px 20px;text-align:center}
-.hero h1{font-size:56px;font-weight:900;line-height:1.15;margin-bottom:15px;color:#0A1B4D}
-.hero p{font-size:17px;line-height:1.6;color:#444;max-width:700px;margin:0 auto 25px}
-.btn2{border:2px solid #0A1B4D;color:#0A1B4D;padding:12px 22px;border-radius:6px;font-weight:bold;font-size:14px;display:inline-block}
+.hero{position:relative;isolation:isolate;overflow:hidden;max-width:none;min-height:max(72vh,54vw);margin:0 auto;padding:60px 20px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#F5F6FA}
+.hero-slides{position:absolute;inset:0;z-index:-1}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;background-repeat:no-repeat}
+.hero-slide.active{opacity:1}
+.hero-photo-overlay{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.55);pointer-events:none}
+.hero-slide-victoria{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("victoria event.jpg.jpeg") center 43%/cover no-repeat}
+.hero-slide-kitale{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("kitalevida group.jpg.jpeg") center top/cover no-repeat}
+.hero-slide-solo{background:#F5F6FA;overflow:hidden}
+.hero-slide-solo::before,.hero-slide-solo::after{content:"";position:absolute;inset:0}
+.hero-slide-solo::before{inset:-12px;background:var(--solo-photo) center/cover no-repeat;filter:blur(12px);transform:scale(1.04)}
+.hero-slide-solo::after{background-image:linear-gradient(rgba(245,246,250,.22),rgba(245,246,250,.22)),var(--solo-photo);background-position:center,center;background-size:cover,contain;background-repeat:no-repeat}
+.hero-slide-archie{--solo-photo:url("archiesolo.jpg.jpeg")}
+.hero-slide-natasha{--solo-photo:url("natasha.jpg.jpeg")}
+.hero-slide-vida-group{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("vida group.jpg.jpeg") center/cover no-repeat}
+.hero-slide-archie-neema{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("Archie-Neema pic-jpg.jpeg") center top/cover no-repeat}
+.hero-slide-gallery-1{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("gallery jpg/jpg.jpeg") center 58%/cover no-repeat}
+.hero-slide-gallery-2{--solo-photo:url("gallery jpg/jpg2.jpeg")}
+.hero-slide-gallery-3{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("gallery jpg/jpg3.jpeg") center/cover no-repeat}
+.hero-slide-gallery-4{--solo-photo:url("gallery jpg/jpg4.jpeg")}
+.hero-slide-gallery-5{--solo-photo:url("gallery jpg/jpg5.jpeg")}
+.hero-slide-gallery-6{--solo-photo:url("gallery jpg/jpg6.jpeg")}
+.hero-arrow{position:absolute;z-index:1;top:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;transform:translateY(-50%);border:0;border-radius:50%;background:rgba(10,27,77,.8);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.hero-arrow:hover,.hero-arrow:focus-visible{background:#23477F;outline:2px solid #fff;outline-offset:2px}
+.hero-arrow-prev{left:20px}
+.hero-arrow-next{right:20px}
+.hero h1{font-size:56px;font-weight:900;line-height:1.15;margin-bottom:15px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.hero p{font-size:17px;line-height:1.6;color:#fff;max-width:700px;margin:0 auto 25px;text-shadow:0 1px 5px rgba(0,0,0,.45)}
+.hero .hero-events-button{align-self:center;background:#FFC928;color:#0A1B4D;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hero-events-button::after{content:" \2192"}
+.hero-events-button:hover,.hero-events-button:focus-visible{background:#FFDC73;outline:2px solid #fff;outline-offset:3px}
 .why-vida{background:#fff;padding:48px 20px 55px}
 .why-vida h2{text-align:center;font-size:30px;margin-bottom:28px;color:#0A1B4D}
 .cards-viewport{max-width:1100px;margin:0 auto;overflow:hidden;position:relative}
@@ -59,6 +78,8 @@ a{text-decoration:none}
 .cta h2 span{color:#fff}
 .cta p{font-size:16px;line-height:1.6;max-width:650px;margin:0 auto 22px}
 .cta-button{display:inline-block;background:#fff;color:#0A1B4D;padding:12px 22px;border-radius:6px;font-weight:bold;font-size:14px}
+.cta .cta-button{background:#FFC928;color:#0A1B4D}
+.cta .cta-button:hover,.cta .cta-button:focus-visible{background:#FFDC73;outline:2px solid #fff;outline-offset:3px}
 .contact-dialog{position:fixed;inset:0;margin:auto;width:min(900px,92vw);max-width:none;max-height:90vh;max-height:90dvh;padding:54px 24px 24px;border:0;border-radius:16px;background:#fff;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.3)}
 .contact-dialog::backdrop{background:rgba(5,15,40,.72)}
 .contact-dialog h2{text-align:center;font-size:32px;color:#0A1B4D;margin-bottom:24px}
@@ -80,6 +101,13 @@ a{text-decoration:none}
 .footer h4{color:#fff;font-size:15px;margin-bottom:15px;text-transform:uppercase}
 .footer-service{display:block;margin:10px 0;font-size:14px}
 .footer a{color:#DCE9FF;display:block;margin:10px 0;font-size:14px}
+.footer-events-dropdown{margin:10px 0}
+.footer-events-dropdown summary{color:#DCE9FF;font-size:14px;cursor:pointer;list-style:none}
+.footer-events-dropdown summary::-webkit-details-marker{display:none}
+.footer-events-dropdown summary::after{content:" \25BE";font-size:11px}
+.footer-events-dropdown summary:focus-visible{outline:2px solid #DCE9FF;outline-offset:3px}
+.footer-events-menu{padding-left:12px}
+.footer-events-menu a{margin:8px 0}
 .footer a.active{color:#fff;font-weight:bold}
 .copy{max-width:1100px;margin:30px auto 0;border-top:1px solid rgba(255,255,255,.2);padding-top:15px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .dashboard-label{position:absolute;top:110px;right:30px;display:flex;align-items:center;gap:6px;color:#87CEEB;font-size:16px;font-weight:bold;opacity:.8;pointer-events:none}
@@ -90,9 +118,10 @@ a{text-decoration:none}
 .whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .whatsapp-float svg{width:32px;height:32px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
 @media(max-width:800px){.card{flex-basis:calc((100% - 16px)/2)}.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}.hero{padding:45px 20px}.hero h1{font-size:34px}.card{flex-basis:100%}.footer-grid{grid-template-columns:1fr}.why-vida{padding:38px 20px}.cta{margin:30px 16px;padding:34px 20px}.cta h2{font-size:27px}.copy{flex-direction:column}.dashboard-label{right:18px;top:105px}.floating-knight{right:18px;top:175px}.floating-rook{left:18px}}
+@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}.hero{padding:45px 20px}.hero h1{font-size:34px}.hero-arrow{width:40px;height:40px;font-size:26px}.hero-arrow-prev{left:8px}.hero-arrow-next{right:8px}.card{flex-basis:100%}.footer-grid{grid-template-columns:1fr}.why-vida{padding:38px 20px}.cta{margin:30px 16px;padding:34px 20px}.cta h2{font-size:27px}.copy{flex-direction:column}.dashboard-label{right:18px;top:105px}.floating-knight{right:18px;top:175px}.floating-rook{left:18px}}
 @media(max-width:600px){.card-dialog{width:94vw;padding:58px 18px 20px}.expanded-card{padding:28px 18px}.expanded-card h3{font-size:24px}.expanded-card p{font-size:17px}}
 </style>
 </head>
@@ -105,9 +134,26 @@ a{text-decoration:none}
 </header>
 <main>
 <section class="hero">
+<div class="hero-slides" aria-hidden="true">
+<div class="hero-slide hero-slide-vida-group active"></div>
+<div class="hero-slide hero-slide-victoria"></div>
+<div class="hero-slide hero-slide-kitale"></div>
+<div class="hero-slide hero-slide-solo hero-slide-archie"></div>
+<div class="hero-slide hero-slide-solo hero-slide-natasha"></div>
+<div class="hero-slide hero-slide-archie-neema"></div>
+<div class="hero-slide hero-slide-gallery-1"></div>
+<div class="hero-slide hero-slide-solo hero-slide-gallery-2"></div>
+<div class="hero-slide hero-slide-gallery-3"></div>
+<div class="hero-slide hero-slide-solo hero-slide-gallery-4"></div>
+<div class="hero-slide hero-slide-solo hero-slide-gallery-5"></div>
+<div class="hero-slide hero-slide-solo hero-slide-gallery-6"></div>
+<div class="hero-photo-overlay"></div>
+</div>
 <h1>Chess Transforming Lives</h1>
 <p>Nurturing curious kids into confident champions-from first move to tournament glory!</p>
-<details class="hero-events-dropdown" id="viewEventsDropdown"><summary class="btn2">View Events</summary><div class="nav-dropdown-menu"><a href="past-events.html">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details>
+<a class="cta-button hero-events-button" href="upcoming-events.html">Explore Upcoming Tournaments</a>
+<button class="hero-arrow hero-arrow-prev" type="button" id="heroPrevious" aria-label="Previous photo">&#8249;</button>
+<button class="hero-arrow hero-arrow-next" type="button" id="heroNext" aria-label="Next photo">&#8250;</button>
 </section>
 <section class="why-vida">
 <h2>Why join Vida?</h2>
@@ -164,7 +210,7 @@ a{text-decoration:none}
 </div>
 <div class="footer-col">
 <h4>Quick Links</h4>
-<a href="index.html" class="active">Home</a><a href="about.html">About Us</a><a href="index.html#viewEventsDropdown">Events</a><a href="#">Gallery</a><a href="#" id="footerContactUs">Contact</a>
+<a href="index.html" class="active">Home</a><a href="about.html">About Us</a><details class="footer-events-dropdown"><summary>Events</summary><div class="footer-events-menu"><a href="past-events.html">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details><a href="gallery.html">Gallery</a><a href="#" id="footerContactUs">Contact</a>
 </div>
 <div class="footer-col">
 <h4>Our Services</h4>
@@ -172,7 +218,7 @@ a{text-decoration:none}
 </div>
 <div class="footer-col">
 <h4>Contact</h4>
-<p>+254 714 860461</p><p style="margin-top:10px">+254 727 466 258</p><p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:vidachess8@gmail.com">vidachess8@gmail.com</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
+<p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:vidachess8@gmail.com">vidachess8@gmail.com</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
 </div>
 </div>
 <div class="copy"><span>© 2026 Vida Strategic Chess Centre. All Rights Reserved.</span><span>Chess Transforming Lives</span></div>
@@ -217,7 +263,7 @@ a{text-decoration:none}
 <div class="floating-chess-piece floating-rook" aria-hidden="true">♜</div>
 <script>
 (() => {
-  document.querySelectorAll('.nav-dropdown, .hero-events-dropdown').forEach((dropdown) => {
+  document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
     let pointerIsHovering = false;
     const summary = dropdown.querySelector('summary');
 
@@ -238,16 +284,6 @@ a{text-decoration:none}
       }
     });
   });
-
-  const viewEventsDropdown = document.getElementById('viewEventsDropdown');
-  const openViewEventsDropdownFromHash = () => {
-    if (window.location.hash === '#viewEventsDropdown') {
-      viewEventsDropdown.open = true;
-      viewEventsDropdown.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-  window.addEventListener('hashchange', openViewEventsDropdownFromHash);
-  openViewEventsDropdownFromHash();
 
   const contactDialog = document.getElementById('contactDialog');
   const closeContactDialog = document.getElementById('closeContactDialog');
@@ -274,6 +310,36 @@ a{text-decoration:none}
   const expandedCardContent = document.getElementById('expandedCardContent');
   const closeDialogButton = cardDialog.querySelector('.dialog-close');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+  const heroPreviousButton = document.getElementById('heroPrevious');
+  const heroNextButton = document.getElementById('heroNext');
+  let activeHeroSlide = 0;
+  let heroSlideTimer;
+
+  function showHeroSlide(index) {
+    activeHeroSlide = (index + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach((slide, slideIndex) => {
+      slide.classList.toggle('active', slideIndex === activeHeroSlide);
+    });
+  }
+
+  function startHeroSlideTimer() {
+    window.clearInterval(heroSlideTimer);
+    if (!reduceMotion) {
+      heroSlideTimer = window.setInterval(() => showHeroSlide(activeHeroSlide + 1), 6000);
+    }
+  }
+
+  heroPreviousButton.addEventListener('click', () => {
+    showHeroSlide(activeHeroSlide - 1);
+    startHeroSlideTimer();
+  });
+  heroNextButton.addEventListener('click', () => {
+    showHeroSlide(activeHeroSlide + 1);
+    startHeroSlideTimer();
+  });
+  startHeroSlideTimer();
+
   let currentIndex = 0;
   let timer;
   let touchStartX = 0;
