@@ -123,12 +123,18 @@ a{text-decoration:none}
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}.hero{padding:45px 20px}.hero h1{font-size:34px}.hero-arrow{width:40px;height:40px;font-size:26px}.hero-arrow-prev{left:8px}.hero-arrow-next{right:8px}.card{flex-basis:100%}.footer-grid{grid-template-columns:1fr}.why-vida{padding:38px 20px}.cta{margin:30px 16px;padding:34px 20px}.cta h2{font-size:27px}.copy{flex-direction:column}.dashboard-label{right:18px;top:105px}.floating-knight{right:18px;top:175px}.floating-rook{left:18px}}
 @media(max-width:600px){.card-dialog{width:94vw;padding:58px 18px 20px}.expanded-card{padding:28px 18px}.expanded-card h3{font-size:24px}.expanded-card p{font-size:17px}}
+@media(max-width:800px){.topbar{flex-direction:column;gap:16px;padding:20px 16px}.brand{font-size:clamp(17px,5.3vw,21px);max-width:100%;white-space:nowrap}.topbar nav{width:100%;flex-wrap:wrap;justify-content:center;column-gap:16px;row-gap:12px;margin-top:0}.nav-dropdown-menu{left:50%;width:max-content;min-width:0;max-width:calc(100vw - 32px);transform:translateX(-50%)}}
+.menu-toggle{display:none;width:44px;height:44px;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.55);border-radius:8px;background:transparent;cursor:pointer}
+.menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:#fff}
+.menu-toggle:focus-visible{outline:2px solid #87CEEB;outline-offset:3px}
+@media(max-width:1023px){.topbar{position:relative;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px}.brand{font-size:clamp(17px,5.3vw,21px);max-width:calc(100% - 60px);white-space:nowrap}.menu-toggle{display:flex}.topbar nav{display:none;flex-basis:100%;width:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0;padding:8px 0 0}.topbar.menu-open nav{display:flex}.topbar nav a{padding:12px 8px}.nav-dropdown{display:block}.nav-dropdown summary{padding:12px 8px}.nav-dropdown-menu{position:static;transform:none;width:auto;min-width:0;max-width:none;padding:0 0 0 16px;box-shadow:none;background:transparent}.nav-dropdown-menu a{padding:10px 8px}}
 </style>
 </head>
 <body>
 <header class="topbar">
 <span class="brand">Vida Strategic Chess Centre</span>
-<nav aria-label="Main navigation">
+<button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav id="primary-navigation" aria-label="Main navigation">
 <a href="index.html">Home</a><a href="about.html">About</a><details class="nav-dropdown"><summary>Events</summary><div class="nav-dropdown-menu"><a href="past-events.html">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details><a href="#">Classroom</a><a href="#" id="contactUsLink">Contact Us</a><a href="#">Login</a>
 </nav>
 </header>
@@ -253,6 +259,35 @@ a{text-decoration:none}
 <path d="M8.2 7.9c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.5-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.4-.2-.9 0-1.6.3-2.1Z" fill="currentColor"/>
 </svg>
 </a>
+<script>
+(() => {
+  const header = document.querySelector('.topbar');
+  const menuToggle = header.querySelector('.menu-toggle');
+  const navigation = header.querySelector('#primary-navigation');
+
+  function setMenuOpen(isOpen) {
+    header.classList.toggle('menu-open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  }
+
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  navigation.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1023) setMenuOpen(false);
+  });
+})();
+</script>
 <div class="dashboard-label" aria-hidden="true">
 <svg viewBox="0 0 24 24" fill="currentColor">
 <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
