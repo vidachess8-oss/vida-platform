@@ -27,19 +27,19 @@ a{text-decoration:none}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;background-repeat:no-repeat}
 .hero-slide.active{opacity:1}
 .hero-photo-overlay{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.55);pointer-events:none}
-.hero-slide-victoria{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("victoria event.jpg.jpeg") center 43%/cover no-repeat}
-.hero-slide-kitale{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("kitalevida group.jpg.jpeg") center top/cover no-repeat}
+.hero-slide-victoria{--hero-photo:url("victoria event.jpg.jpeg");background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("victoria event.jpg.jpeg") center 43%/cover no-repeat}
+.hero-slide-kitale{--hero-photo:url("kitalevida group.jpg.jpeg");background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("kitalevida group.jpg.jpeg") center top/cover no-repeat}
 .hero-slide-solo{background:#F5F6FA;overflow:hidden}
 .hero-slide-solo::before,.hero-slide-solo::after{content:"";position:absolute;inset:0}
 .hero-slide-solo::before{inset:-12px;background:var(--solo-photo) center/cover no-repeat;filter:blur(12px);transform:scale(1.04)}
 .hero-slide-solo::after{background-image:linear-gradient(rgba(245,246,250,.22),rgba(245,246,250,.22)),var(--solo-photo);background-position:center,center;background-size:cover,contain;background-repeat:no-repeat}
 .hero-slide-archie{--solo-photo:url("archiesolo.jpg.jpeg")}
 .hero-slide-natasha{--solo-photo:url("natasha.jpg.jpeg")}
-.hero-slide-vida-group{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("vida group.jpg.jpeg") center/cover no-repeat}
-.hero-slide-archie-neema{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("Archie-Neema pic-jpg.jpeg") center top/cover no-repeat}
-.hero-slide-gallery-1{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("gallery jpg/jpg.jpeg") center 58%/cover no-repeat}
+.hero-slide-vida-group{--hero-photo:url("vida group.jpg.jpeg");background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("vida group.jpg.jpeg") center/cover no-repeat}
+.hero-slide-archie-neema{--hero-photo:url("Archie-Neema pic-jpg.jpeg");background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("Archie-Neema pic-jpg.jpeg") center top/cover no-repeat}
+.hero-slide-gallery-1{--hero-photo:url("gallery jpg/jpg.jpeg");background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("gallery jpg/jpg.jpeg") center 58%/cover no-repeat}
 .hero-slide-gallery-2{--solo-photo:url("gallery jpg/jpg2.jpeg")}
-.hero-slide-gallery-3{background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("gallery jpg/jpg3.jpeg") center/cover no-repeat}
+.hero-slide-gallery-3{--hero-photo:url("gallery jpg/jpg3.jpeg");background:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),url("gallery jpg/jpg3.jpeg") center/cover no-repeat}
 .hero-slide-gallery-4{--solo-photo:url("gallery jpg/jpg4.jpeg")}
 .hero-slide-gallery-5{--solo-photo:url("gallery jpg/jpg5.jpeg")}
 .hero-slide-gallery-6{--solo-photo:url("gallery jpg/jpg6.jpeg")}
@@ -129,7 +129,7 @@ a{text-decoration:none}
 .menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:#fff}
 .menu-toggle:focus-visible{outline:2px solid #87CEEB;outline-offset:3px}
 @media(max-width:1023px){.topbar{position:relative;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px}.brand{font-size:clamp(17px,5.3vw,21px);max-width:calc(100% - 60px);white-space:nowrap}.menu-toggle{display:flex}.topbar nav{display:none;flex-basis:100%;width:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0;padding:8px 0 0}.topbar.menu-open nav{display:flex}.topbar nav a{padding:12px 8px}.nav-dropdown{display:block}.nav-dropdown summary{padding:12px 8px}.nav-dropdown-menu{position:static;transform:none;width:auto;min-width:0;max-width:none;padding:0 0 0 16px;box-shadow:none;background:transparent}.nav-dropdown-menu a{padding:10px 8px}}
-@media(max-width:1023px){.hero-slide-victoria,.hero-slide-kitale,.hero-slide-vida-group,.hero-slide-archie-neema,.hero-slide-gallery-1,.hero-slide-gallery-3{background-position:center,center;background-size:cover,cover;background-repeat:no-repeat,no-repeat}.hero-slide-solo::after{background-size:cover,cover}}
+@media(max-width:1100px){.hero-slide-victoria,.hero-slide-kitale,.hero-slide-vida-group,.hero-slide-archie-neema,.hero-slide-gallery-1,.hero-slide-gallery-3{background-image:linear-gradient(rgba(245,246,250,.38),rgba(245,246,250,.38)),var(--hero-photo),var(--hero-photo);background-position:center,center,center;background-size:auto,cover,contain;background-repeat:no-repeat}.hero-slide-solo::after{background-size:cover,contain}}
 </style>
 </head>
 <body>
