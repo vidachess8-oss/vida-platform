@@ -129,7 +129,18 @@ a{text-decoration:none}
 .menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:#fff}
 .menu-toggle:focus-visible{outline:2px solid #87CEEB;outline-offset:3px}
 @media(max-width:1023px){.topbar{position:relative;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px}.brand{font-size:clamp(17px,5.3vw,21px);max-width:calc(100% - 60px);white-space:nowrap}.menu-toggle{display:flex}.topbar nav{display:none;flex-basis:100%;width:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0;padding:8px 0 0}.topbar.menu-open nav{display:flex}.topbar nav a{padding:12px 8px}.nav-dropdown{display:block}.nav-dropdown summary{padding:12px 8px}.nav-dropdown-menu{position:static;transform:none;width:auto;min-width:0;max-width:none;padding:0 0 0 16px;box-shadow:none;background:transparent}.nav-dropdown-menu a{padding:10px 8px}}
-@media(max-width:1100px){.hero-slide-victoria,.hero-slide-kitale,.hero-slide-vida-group,.hero-slide-archie-neema,.hero-slide-gallery-1,.hero-slide-gallery-3{background-color:#0A1B4D;background-image:var(--hero-photo);background-position:center;background-size:contain;background-repeat:no-repeat}.hero-slide-solo::after{background-size:cover,contain}}
+@media(max-width:1024px){
+  .hero{height:auto;min-height:66.67vw;aspect-ratio:auto;padding:8px 20px;align-items:center;overflow:visible;margin:0 auto 56px}
+  .hero:has(.hero-slide-victoria.active),.hero:has(.hero-slide-gallery-1.active){min-height:100vw}
+  .hero:has(.hero-slide-solo.hero-slide-archie.active),.hero:has(.hero-slide-solo.hero-slide-natasha.active){min-height:150vw}
+  .hero:has(.hero-slide-solo.hero-slide-gallery-2.active),.hero:has(.hero-slide-solo.hero-slide-gallery-4.active),.hero:has(.hero-slide-solo.hero-slide-gallery-6.active){min-height:75vw}
+  .hero h1{font-size:clamp(26px,7vw,44px);margin-bottom:8px}
+  .hero p{font-size:clamp(15px,3.8vw,17px);line-height:1.4;margin-bottom:12px}
+  .hero h1,.hero p,.hero .hero-events-button{max-width:calc(100% - 100px)}
+  .hero-arrow{top:50%;bottom:auto;transform:translateY(-50%)}
+  .hero-slide-victoria,.hero-slide-kitale,.hero-slide-vida-group,.hero-slide-archie-neema,.hero-slide-gallery-1,.hero-slide-gallery-3{background-color:#0A1B4D;background-image:var(--hero-photo);background-position:center;background-size:contain;background-repeat:no-repeat}
+  .hero-slide-solo::after{background-size:cover,contain}
+}
 </style>
 </head>
 <body>
