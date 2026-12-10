@@ -187,6 +187,7 @@ h1{color:#0A1B4D;font-size:36px;margin-bottom:12px}
       viewerImage.src = image.src;
       viewerImage.alt = image.alt;
       viewerDownload.href = image.src;
+      viewerDownload.download = decodeURIComponent(new URL(image.src).pathname.split('/').pop());
       photoViewer.showModal();
     });
   });
