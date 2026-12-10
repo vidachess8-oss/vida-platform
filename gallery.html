@@ -39,8 +39,7 @@ h1{color:#0A1B4D;font-size:36px;margin-bottom:12px}
 .photo-viewer::backdrop{background:rgba(5,15,40,.82)}
 .photo-viewer img{display:block;width:100%;height:min(78vh,900px);object-fit:contain}
 .viewer-close{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:#0A1B4D;color:#fff;font-size:25px;line-height:1;cursor:pointer}
-.viewer-download{position:absolute;top:10px;right:60px;display:inline-block;padding:11px 14px;border-radius:6px;background:#23477F;color:#fff;font-size:14px;font-weight:bold}
-.viewer-download:hover,.viewer-download:focus-visible{background:#0A1B4D;outline:2px solid #87CEEB;outline-offset:2px}
+.viewer-save-hint{margin-top:8px;color:#444;font-size:13px;text-align:center}
 .footer{background:#0A1B4D;color:#DCE9FF;padding:40px 20px 20px}
 .footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
 .footer-logo{display:flex;gap:10px;align-items:center;margin-bottom:12px}
@@ -121,10 +120,10 @@ h1{color:#0A1B4D;font-size:36px;margin-bottom:12px}
 <button class="gallery-photo" type="button" aria-label="View students outside the chess centre full size"><img src="gallery jpg/WhatsApp Image 2026-12-10 at 15.54.35 (2).jpeg" alt="Students outside the chess centre"></button>
 </div>
 <div class="gallery-return"><a class="back-home" href="index.html">Back to Home</a></div>
-<dialog class="photo-viewer" id="photoViewer" aria-label="Photo viewer">
+<dialog class="photo-viewer" id="photoViewer" aria-label="Photo viewer" aria-describedby="viewerSaveHint">
 <button class="viewer-close" type="button" aria-label="Close photo">&times;</button>
-<a class="viewer-download" id="viewerDownload" href="" download aria-label="Download photo">Download photo</a>
 <img id="viewerImage" alt="">
+<p class="viewer-save-hint" id="viewerSaveHint">To save this photo, right-click or long-press it and choose your browser's save option.</p>
 </dialog>
 </main>
 <footer class="footer">
@@ -178,7 +177,6 @@ h1{color:#0A1B4D;font-size:36px;margin-bottom:12px}
 
   const photoViewer = document.getElementById('photoViewer');
   const viewerImage = document.getElementById('viewerImage');
-  const viewerDownload = document.getElementById('viewerDownload');
 
   document.querySelectorAll('.gallery-photo').forEach((photo) => {
     const image = photo.querySelector('img');
@@ -186,8 +184,6 @@ h1{color:#0A1B4D;font-size:36px;margin-bottom:12px}
     photo.addEventListener('click', () => {
       viewerImage.src = image.src;
       viewerImage.alt = image.alt;
-      viewerDownload.href = image.src;
-      viewerDownload.download = decodeURIComponent(new URL(image.src).pathname.split('/').pop());
       photoViewer.showModal();
     });
   });
