@@ -44,6 +44,10 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 .registration-card{scroll-margin-top:20px}
 .registration-card h2{margin-bottom:8px}
 .registration-card p{color:#444;line-height:1.6;margin:8px 0 16px}
+.payment-instructions{margin:16px 0 20px;padding:16px;background:#F5F6FA;border-radius:8px}
+.payment-instructions h3{color:#0A1B4D;font-size:18px;margin-bottom:8px}
+.payment-instructions ol{padding-left:22px;color:#444;line-height:1.6}
+.payment-instructions li+li{margin-top:5px}
 .registration-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .form-field{display:grid;gap:7px}
 .form-field label{color:#0A1B4D;font-weight:bold}
@@ -97,9 +101,10 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 .whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .whatsapp-float svg{width:32px;height:32px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}main{margin:40px auto}h1{font-size:26px}.event-card{padding:20px}.event-overview{grid-template-columns:1fr;gap:20px}.event-poster{max-height:none}.registration-form{grid-template-columns:1fr}.form-field-full{grid-column:auto}.registration-submit{width:100%;text-align:center}}
+@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}main{margin:40px auto}h1{font-size:26px}.event-card{padding:20px}.event-overview{grid-template-columns:1fr;gap:20px}.event-poster{max-height:none}}
 @media(max-width:800px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.registration-form{grid-template-columns:1fr}.form-field-full{grid-column:auto}.registration-submit{width:100%;text-align:center}}
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr}.copy{flex-direction:column}.floating-knight{right:18px;top:175px}.floating-rook{left:18px}}
 @media(max-width:800px){.topbar{flex-direction:column;gap:16px;padding:20px 16px}.brand{font-size:clamp(17px,5.3vw,21px);max-width:100%;white-space:nowrap}.topbar nav{width:100%;flex-wrap:wrap;justify-content:center;column-gap:16px;row-gap:12px;margin-top:0}.nav-dropdown-menu{left:50%;width:max-content;min-width:0;max-width:calc(100vw - 32px);transform:translateX(-50%)}}
 .menu-toggle{display:none;width:44px;height:44px;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.55);border-radius:8px;background:transparent;cursor:pointer}
@@ -150,7 +155,18 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 </article>
 <section class="event-card registration-card" id="registration" aria-labelledby="registration-title">
 <h2 id="registration-title">Register for the championship</h2>
-<p>Complete this form to register. Pay the entry fee via M-Pesa Paybill 522522, Account 8174427, Vida Strategic Chess Centre, then enter the transaction code below.</p>
+<div class="payment-instructions">
+<h3>M-Pesa payment instructions</h3>
+<ol>
+<li>Go to the M-Pesa menu on your phone.</li>
+<li>Select "Lipa na M-Pesa", then "Paybill".</li>
+<li>Enter Paybill number: 522522.</li>
+<li>Enter account number: 8174427.</li>
+<li>Enter the amount.</li>
+<li>Enter your M-Pesa PIN and confirm the payment.</li>
+<li>Copy the M-Pesa code from the confirmation message and enter it below.</li>
+</ol>
+</div>
 <form class="registration-form" id="registrationForm">
 <div class="form-field">
 <label for="playerName">Player name</label>
