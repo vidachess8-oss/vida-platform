@@ -175,7 +175,7 @@ navigation.addEventListener('click', (event) => {
   const link = event.target instanceof Element ? event.target.closest('a') : null;
   if (link && link.hasAttribute('data-coming-soon')) {
     event.preventDefault();
-    window.alert('Coming soon!');
+    window.alert('Coming soon');
   }
   if (link) setMenuOpen(false);
 });
