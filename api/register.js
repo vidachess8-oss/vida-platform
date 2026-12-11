@@ -27,12 +27,16 @@ function readRegistration(body) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     return { error: 'Please check the form and try again.' };
   }
+  if (data.clubSchool !== undefined && typeof data.clubSchool !== 'string') {
+    return { error: 'Enter a valid club or school.' };
+  }
 
   const registration = {
     playerName: typeof data.playerName === 'string' ? data.playerName.trim() : '',
     gender: typeof data.gender === 'string' ? data.gender : '',
     dateOfBirth: typeof data.dateOfBirth === 'string' ? data.dateOfBirth : '',
     fideId: typeof data.fideId === 'string' ? data.fideId.trim() : '',
+    clubSchool: typeof data.clubSchool === 'string' ? data.clubSchool.trim() : '',
     category: typeof data.category === 'string' ? data.category : '',
     phoneNumber: typeof data.phoneNumber === 'string' ? data.phoneNumber.trim() : '',
     mpesaCode: typeof data.mpesaCode === 'string' ? data.mpesaCode.trim().toUpperCase() : ''
@@ -57,6 +61,9 @@ function readRegistration(body) {
   }
   if (!/^(?:0|\d{4,15})$/.test(registration.fideId)) {
     return { error: 'Enter a numeric FIDE ID, or 0 if you do not have one.' };
+  }
+  if (registration.clubSchool.length > 120) {
+    return { error: 'Enter a club or school name up to 120 characters.' };
   }
   if (!CATEGORIES.has(registration.category)) {
     return { error: 'Choose a valid tournament category.' };
@@ -141,7 +148,7 @@ module.exports = async function register(req, res) {
 
   try {
     const accessToken = await getGoogleAccessToken();
-    const range = encodeURIComponent('Sheet1!A:H');
+    const range = encodeURIComponent('Sheet1!A:I');
     const response = await fetch(
       `${SHEETS_API_URL}/${encodeURIComponent(spreadsheetId)}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
       {
@@ -160,7 +167,8 @@ module.exports = async function register(req, res) {
             registration.fideId,
             registration.category,
             registration.phoneNumber,
-            registration.mpesaCode
+            registration.mpesaCode,
+            registration.clubSchool
           ]]
         })
       }

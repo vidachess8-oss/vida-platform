@@ -14,6 +14,7 @@ const validRegistration = {
   gender: 'Female',
   dateOfBirth: '1995-01-10',
   fideId: '0',
+  clubSchool: '  Test Chess Club  ',
   category: 'Open section',
   phoneNumber: '+254 712 345 678',
   mpesaCode: 'abc12345'
@@ -82,6 +83,13 @@ test('rejects invalid registration fields', async () => {
   }));
   assert.equal(response.statusCode, 400);
   assert.equal(response.body.error, 'Enter a valid date of birth.');
+
+  const invalidClubResponse = await invoke(createRequest('POST', {
+    ...validRegistration,
+    clubSchool: 'C'.repeat(121)
+  }));
+  assert.equal(invalidClubResponse.statusCode, 400);
+  assert.equal(invalidClubResponse.body.error, 'Enter a club or school name up to 120 characters.');
 });
 
 test('reports missing Google Sheets configuration', async (t) => {
@@ -92,7 +100,7 @@ test('reports missing Google Sheets configuration', async (t) => {
   assert.equal(response.statusCode, 503);
 });
 
-test('appends a validated registration to Sheet1', async (t) => {
+test('appends a validated registration to Sheet1 and keeps club or school optional', async (t) => {
   restoreEnvironment(t);
   const originalFetch = global.fetch;
   t.after(() => {
@@ -104,25 +112,32 @@ test('appends a validated registration to Sheet1', async (t) => {
   process.env.GOOGLE_SHEETS_CLIENT_EMAIL = 'registrations@example.test';
   process.env.GOOGLE_SHEETS_PRIVATE_KEY = keyPair.privateKey.export({ type: 'pkcs8', format: 'pem' });
 
-  let sheetRequest;
+  const sheetRequests = [];
   global.fetch = async (url, options) => {
     if (String(url) === 'https://oauth2.googleapis.com/token') {
       return { ok: true, json: async () => ({ access_token: 'test-access-token' }) };
     }
-    sheetRequest = { url: String(url), options };
+    sheetRequests.push({ url: String(url), options });
     return { ok: true };
   };
 
   const response = await invoke(createRequest('POST', validRegistration));
   assert.equal(response.statusCode, 201);
-  assert.match(sheetRequest.url, /Sheet1!A%3AH:append/);
+  const sheetRequest = sheetRequests[0];
+  assert.match(sheetRequest.url, /Sheet1!A%3AI:append/);
   assert.equal(sheetRequest.options.headers.Authorization, 'Bearer test-access-token');
 
-  const [timestamp, playerName, gender, dateOfBirth, fideId, category, phoneNumber, mpesaCode] =
+  const [timestamp, playerName, gender, dateOfBirth, fideId, category, phoneNumber, mpesaCode, clubSchool] =
     JSON.parse(sheetRequest.options.body).values[0];
   assert.ok(Number.isFinite(Date.parse(timestamp)));
   assert.deepEqual(
-    [playerName, gender, dateOfBirth, fideId, category, phoneNumber, mpesaCode],
-    ['Test Player', 'Female', '1995-01-10', '0', 'Open section', '+254 712 345 678', 'ABC12345']
+    [playerName, gender, dateOfBirth, fideId, category, phoneNumber, mpesaCode, clubSchool],
+    ['Test Player', 'Female', '1995-01-10', '0', 'Open section', '+254 712 345 678', 'ABC12345', 'Test Chess Club']
   );
+
+  const registrationWithoutClub = { ...validRegistration };
+  delete registrationWithoutClub.clubSchool;
+  const optionalResponse = await invoke(createRequest('POST', registrationWithoutClub));
+  assert.equal(optionalResponse.statusCode, 201);
+  assert.equal(JSON.parse(sheetRequests[1].options.body).values[0][8], '');
 });
