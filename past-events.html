@@ -208,15 +208,17 @@ document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
 
 const contactDialog = document.getElementById('contactDialog');
 const closeContactDialog = document.getElementById('closeContactDialog');
-['contactUsLink', 'footerContactUs'].forEach((id) => {
+navigation.addEventListener('click', (event) => {
+  const link = event.target instanceof Element ? event.target.closest('a') : null;
+  if (link && link.id === 'contactUsLink') {
+    event.preventDefault();
+    contactDialog.showModal();
+  }
+});
+['footerContactUs'].forEach((id) => {
   const link = document.getElementById(id);
   link?.addEventListener('click', (event) => {
     event.preventDefault();
-    if (id === 'contactUsLink') {
-      setMenuOpen(false);
-      requestAnimationFrame(() => contactDialog.showModal());
-      return;
-    }
     contactDialog.showModal();
   });
 });

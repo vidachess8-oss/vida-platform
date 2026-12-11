@@ -204,14 +204,16 @@ Email: <a href="mailto:info@vidachess.co.ke">info@vidachess.co.ke</a></p>
   });
 
   const contactDialog = document.getElementById('contactDialog');
-  ['contactUsLink', 'footerContactUs'].forEach((id) => {
+  navigation.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (link && link.id === 'contactUsLink') {
+      event.preventDefault();
+      contactDialog.showModal();
+    }
+  });
+  ['footerContactUs'].forEach((id) => {
     document.getElementById(id)?.addEventListener('click', (event) => {
       event.preventDefault();
-      if (id === 'contactUsLink') {
-        setMenuOpen(false);
-        requestAnimationFrame(() => contactDialog.showModal());
-        return;
-      }
       contactDialog.showModal();
     });
   });
