@@ -72,7 +72,7 @@ h1{color:#0A1B4D;font-size:36px;margin-bottom:12px}
 <span class="brand">Vida Strategic Chess Centre</span>
 <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
 <nav id="primary-navigation" aria-label="Main navigation">
-<a href="index.html">Home</a><a href="about.html">About</a><details class="nav-dropdown"><summary>Events</summary><div class="nav-dropdown-menu"><a href="past-events.html">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details><a href="#">Classroom</a><a href="#">Contact Us</a><a href="#">Login</a>
+<a href="index.html">Home</a><a href="about.html">About</a><details class="nav-dropdown"><summary>Events</summary><div class="nav-dropdown-menu"><a href="past-events.html">Past Events</a><a href="upcoming-events.html">Upcoming</a></div></details><a href="#" data-coming-soon>Classroom</a><a href="#">Contact Us</a><a href="gallery.html" aria-current="page">Gallery</a>
 </nav>
 </header>
 <main>
@@ -140,7 +140,7 @@ h1{color:#0A1B4D;font-size:36px;margin-bottom:12px}
 </div>
 <div class="footer-col">
 <h4>Contact</h4>
-<p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:vidachess8@gmail.com">vidachess8@gmail.com</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
+<p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:info@vidachess.co.ke">info@vidachess.co.ke</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
 </div>
 </div>
 <div class="copy"><span>© 2026 Vida Strategic Chess Centre. All Rights Reserved.</span><span>Chess Transforming Lives</span></div>
@@ -161,7 +161,12 @@ h1{color:#0A1B4D;font-size:36px;margin-bottom:12px}
     setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
   navigation.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('a')) setMenuOpen(false);
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (link && link.hasAttribute('data-coming-soon')) {
+      event.preventDefault();
+      window.alert('Coming soon!');
+    }
+    if (link) setMenuOpen(false);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
