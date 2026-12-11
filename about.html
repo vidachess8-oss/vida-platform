@@ -235,6 +235,11 @@ p{font-size:18px;line-height:1.7;color:#444;margin-bottom:24px}
   ['contactUsLink', 'footerContactUs'].forEach((id) => {
     document.getElementById(id)?.addEventListener('click', (event) => {
       event.preventDefault();
+      if (id === 'contactUsLink') {
+        setMenuOpen(false);
+        requestAnimationFrame(() => contactDialog.showModal());
+        return;
+      }
       contactDialog.showModal();
     });
   });

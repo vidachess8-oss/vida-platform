@@ -329,6 +329,11 @@ a{text-decoration:none}
     const link = document.getElementById(id);
     link?.addEventListener('click', (event) => {
       event.preventDefault();
+      if (id === 'contactUsLink') {
+        setMenuOpen(false);
+        requestAnimationFrame(() => contactDialog.showModal());
+        return;
+      }
       contactDialog.showModal();
     });
   });
