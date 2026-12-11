@@ -1,0 +1,178 @@
+const crypto = require('node:crypto');
+
+const SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
+const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+const SHEETS_API_URL = 'https://sheets.googleapis.com/v4/spreadsheets';
+const CATEGORIES = new Set([
+  'Open section',
+  'Ladies section',
+  'Cadet Section (U8, U10, U12)',
+  'Youth Section (U14, U16, U18)'
+]);
+
+function respond(res, status, body) {
+  res.setHeader('Cache-Control', 'no-store');
+  return res.status(status).json(body);
+}
+
+function readRegistration(body) {
+  let data = body;
+  if (typeof data === 'string') {
+    try {
+      data = JSON.parse(data);
+    } catch {
+      return { error: 'Please check the form and try again.' };
+    }
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return { error: 'Please check the form and try again.' };
+  }
+
+  const registration = {
+    playerName: typeof data.playerName === 'string' ? data.playerName.trim() : '',
+    gender: typeof data.gender === 'string' ? data.gender : '',
+    dateOfBirth: typeof data.dateOfBirth === 'string' ? data.dateOfBirth : '',
+    fideId: typeof data.fideId === 'string' ? data.fideId.trim() : '',
+    category: typeof data.category === 'string' ? data.category : '',
+    phoneNumber: typeof data.phoneNumber === 'string' ? data.phoneNumber.trim() : '',
+    mpesaCode: typeof data.mpesaCode === 'string' ? data.mpesaCode.trim().toUpperCase() : ''
+  };
+
+  if (registration.playerName.length < 2 || registration.playerName.length > 120) {
+    return { error: 'Enter the player name (2 to 120 characters).' };
+  }
+  if (!['Male', 'Female'].includes(registration.gender)) {
+    return { error: 'Choose a valid gender.' };
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(registration.dateOfBirth)) {
+    return { error: 'Enter a valid date of birth.' };
+  }
+  const birthDate = new Date(`${registration.dateOfBirth}T00:00:00.000Z`);
+  if (
+    Number.isNaN(birthDate.valueOf()) ||
+    birthDate.toISOString().slice(0, 10) !== registration.dateOfBirth ||
+    birthDate > new Date()
+  ) {
+    return { error: 'Enter a valid date of birth.' };
+  }
+  if (!/^(?:0|\d{4,15})$/.test(registration.fideId)) {
+    return { error: 'Enter a numeric FIDE ID, or 0 if you do not have one.' };
+  }
+  if (!CATEGORIES.has(registration.category)) {
+    return { error: 'Choose a valid tournament category.' };
+  }
+  if (
+    !/^[0-9+() -]{7,20}$/.test(registration.phoneNumber) ||
+    registration.phoneNumber.replace(/\D/g, '').length < 7
+  ) {
+    return { error: 'Enter a valid phone number.' };
+  }
+  if (!/^[A-Z0-9]{5,30}$/.test(registration.mpesaCode)) {
+    return { error: 'Enter a valid M-Pesa transaction code.' };
+  }
+
+  return { registration };
+}
+
+function base64Url(value) {
+  return Buffer.from(value)
+    .toString('base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+}
+
+async function getGoogleAccessToken() {
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const payload = base64Url(JSON.stringify({
+    iss: process.env.GOOGLE_SHEETS_CLIENT_EMAIL,
+    scope: SHEETS_SCOPE,
+    aud: TOKEN_URL,
+    iat: now,
+    exp: now + 3600
+  }));
+  const unsignedToken = `${header}.${payload}`;
+  const privateKey = process.env.GOOGLE_SHEETS_PRIVATE_KEY.replace(/\\n/g, '\n');
+  const signature = crypto.createSign('RSA-SHA256').update(unsignedToken).sign(privateKey);
+  const assertion = `${unsignedToken}.${base64Url(signature)}`;
+  const response = await fetch(TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(`Google Sheets authorization failed (${response.status}).`);
+  }
+  const result = await response.json();
+  if (typeof result.access_token !== 'string') {
+    throw new Error('Google Sheets authorization returned no access token.');
+  }
+  return result.access_token;
+}
+
+module.exports = async function register(req, res) {
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return respond(res, 405, { error: 'Method not allowed.' });
+  }
+
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  const protocol = (req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+  if (!host || req.headers.origin !== `${protocol}://${host}`) {
+    return respond(res, 403, { error: 'Submit registrations from the Vida Chess website.' });
+  }
+
+  const { registration, error } = readRegistration(req.body);
+  if (error) {
+    return respond(res, 400, { error });
+  }
+
+  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
+  const clientEmail = process.env.GOOGLE_SHEETS_CLIENT_EMAIL;
+  const privateKey = process.env.GOOGLE_SHEETS_PRIVATE_KEY;
+  if (!spreadsheetId || !clientEmail || !privateKey) {
+    return respond(res, 503, { error: 'Registration is temporarily unavailable. Please contact the event organizers.' });
+  }
+
+  try {
+    const accessToken = await getGoogleAccessToken();
+    const range = encodeURIComponent('Sheet1!A:H');
+    const response = await fetch(
+      `${SHEETS_API_URL}/${encodeURIComponent(spreadsheetId)}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          majorDimension: 'ROWS',
+          values: [[
+            new Date().toISOString(),
+            registration.playerName,
+            registration.gender,
+            registration.dateOfBirth,
+            registration.fideId,
+            registration.category,
+            registration.phoneNumber,
+            registration.mpesaCode
+          ]]
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets could not save the registration (${response.status}).`);
+    }
+  } catch (error) {
+    console.error('Registration submission failed:', error.message);
+    return respond(res, 502, { error: 'We could not save your registration. Please try again later.' });
+  }
+
+  return respond(res, 201, { message: 'Registration received.' });
+};
