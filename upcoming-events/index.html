@@ -32,6 +32,21 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 .event-card h2{color:#0A1B4D;font-size:22px;margin-bottom:12px}
 .event-card a{display:inline-block;background:#0A1B4D;color:#fff;font-weight:bold;padding:12px 18px;border-radius:6px}
 .event-card a:hover,.event-card a:focus-visible{background:#23477F}
+.event-overview{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:28px}
+.event-poster{width:100%;max-height:720px;object-fit:contain;object-position:top;background:#F5F6FA;border-radius:8px}
+.event-kicker{color:#A77B00;font-weight:bold;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.event-summary{color:#444;line-height:1.6;margin:8px 0}
+.event-details{display:grid;gap:18px;margin:20px 0}
+.event-details h3{color:#0A1B4D;font-size:17px;margin-bottom:7px}
+.event-details p,.event-details li{color:#444;line-height:1.6}
+.event-details ul{padding-left:20px}
+.register-button{margin-top:4px}
+.registration-card{scroll-margin-top:20px}
+.registration-card h2{margin-bottom:8px}
+.registration-card p{color:#444;line-height:1.6;margin:8px 0 16px}
+.registration-embed{display:block;width:100%;height:1300px;border:0;border-radius:8px;background:#F5F6FA}
+.registration-fallback{font-weight:normal!important;padding:0!important;background:none!important;color:#23477F!important;text-decoration:underline}
+.registration-fallback:hover,.registration-fallback:focus-visible{background:none!important;color:#0A1B4D!important}
 .empty-state{background:#fff;border-radius:12px;padding:24px;color:#0A1B4D;font-weight:bold;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 .empty-state p{margin-bottom:14px}
 .past-events-link{display:inline-block;background:#0A1B4D;color:#fff;font-weight:bold;padding:12px 18px;border-radius:6px}
@@ -72,7 +87,7 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 .whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .whatsapp-float svg{width:32px;height:32px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}main{margin:40px auto}h1{font-size:26px}.event-card{padding:20px}}
+@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}main{margin:40px auto}h1{font-size:26px}.event-card{padding:20px}.event-overview{grid-template-columns:1fr;gap:20px}.event-poster{max-height:none}.registration-embed{height:1450px}}
 @media(max-width:800px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr}.copy{flex-direction:column}.floating-knight{right:18px;top:175px}.floating-rook{left:18px}}
@@ -94,6 +109,40 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 <main>
 <h1>Upcoming Events</h1>
 <div class="upcoming-events-list">
+<article class="event-card">
+<div class="event-overview">
+<img class="event-poster" src="/upcoming-events/eldoret-open-2027-poster.png" alt="Poster for the 2027 Eldoret Open Chess Championship, a FIDE-rated Grand Prix event on 30 and 31 January 2027 at St Luke's Conference Hall." fetchpriority="high">
+<div class="event-information">
+<p class="event-kicker">Grand Prix Event · FIDE Rated</p>
+<h2>2027 Eldoret Open Chess Championship</h2>
+<p class="event-summary"><strong>30 &amp; 31 January 2027</strong><br>St Luke's Conference Hall, Eldoret</p>
+<div class="event-details">
+<section>
+<h3>Tournament</h3>
+<ul><li>Swiss format, 6 rounds</li><li>Open and Ladies: 90 + 0, FIDE rated</li><li>Youth and Cadet: 25 + 0, FIDE rapid rated (Saturday)</li></ul>
+</section>
+<section>
+<h3>Categories and entry fees</h3>
+<ul><li>Corporate: KSh 3,000</li><li>Open and Ladies: KSh 1,500</li><li>Active university/college students: KSh 1,000</li><li>Youth and Cadet: KSh 1,000</li><li>Players with disabilities: Free</li></ul>
+</section>
+<section>
+<h3>Prizes</h3>
+<p>Open section: KSh 40,000, 20,000, 10,000 and 5,000 for the top four. Ladies section: KSh 20,000, 10,000 and 5,000 for the top three. Special awards include the best university player, plus KSh 3,000 each for the top male and female players.</p>
+</section>
+<section>
+<h3>Registration deadline</h3>
+<p>28 January 2027</p>
+</section>
+</div>
+<a class="register-button" href="/upcoming-events/#registration">Register now</a>
+</div>
+</div>
+</article>
+<section class="event-card registration-card" id="registration" aria-labelledby="registration-title">
+<h2 id="registration-title">Register for the championship</h2>
+<p>Complete the registration form below. <a class="registration-fallback" href="https://docs.google.com/forms/d/e/1FAIpQLSchbPSIJoNLS6fUdV8fvW6Zgo9vw8UZPfS5zQ3zAtylXUVTjw/viewform" target="_blank" rel="noopener noreferrer">Open the form in a new tab</a>.</p>
+<iframe class="registration-embed" src="https://docs.google.com/forms/d/e/1FAIpQLSchbPSIJoNLS6fUdV8fvW6Zgo9vw8UZPfS5zQ3zAtylXUVTjw/viewform?embedded=true" title="Registration form for the 2027 Eldoret Open Chess Championship" loading="lazy"></iframe>
+</section>
 <div class="empty-state" id="emptyUpcomingEvents">
 <p role="status">No upcoming events for now.</p>
 <p>In the meantime, see how our kids played in previous events.</p>
