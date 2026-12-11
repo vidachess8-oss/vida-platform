@@ -1,0 +1,35 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/coming-soon.html",
+      "destination": "/classroom/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery.html",
+      "destination": "/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/past-events.html",
+      "destination": "/past-events/",
+      "permanent": true
+    },
+    {
+      "source": "/upcoming-events.html",
+      "destination": "/upcoming-events/",
+      "permanent": true
+    }
+  ]
+}

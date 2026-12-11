@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>About | Vida Strategic Chess Centre</title>
+<link rel="canonical" href="https://vidachess.co.ke/about/">
+<meta property="og:url" content="https://vidachess.co.ke/about/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+img{display:block;max-width:100%;height:auto}
+body{min-height:100vh;background:#F5F6FA;color:#222;font-family:Arial,sans-serif}
+.topbar{background:#0A1B4D;color:#fff;padding:24px 30px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:24px;font-weight:bold}
+.topbar nav{display:flex;gap:28px}
+.topbar nav a{color:#fff;font-size:16px;font-weight:bold;text-decoration:none}
+.nav-dropdown{position:relative;display:inline-block}
+.nav-dropdown summary{color:#fff;font-size:16px;font-weight:bold;cursor:pointer;list-style:none}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.nav-dropdown summary::after{content:" \25BE";font-size:12px}
+.nav-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:280px;background:#0A1B4D;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:100}
+.nav-dropdown[open] .nav-dropdown-menu{display:block}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
+.nav-dropdown-menu a{display:block;color:#fff;font-size:14px;padding:10px 12px;border-radius:5px;text-decoration:none}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#23477F;color:#fff}
+main{max-width:1000px;margin:80px auto;padding:0 20px}
+section{background:#fff;border-radius:12px;padding:36px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{color:#0A1B4D;font-size:32px;margin-bottom:16px}
+h2{color:#0A1B4D;font-size:21px;margin:22px 0 8px}
+p{font-size:18px;line-height:1.7;color:#444;margin-bottom:24px}
+.team-intro{text-align:left}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:20px 0 30px}
+.team-card{background:#23477F;border:1px solid #23477F;border-radius:12px;padding:24px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.coach-avatar{width:100px;height:100px;margin:0 auto 14px;border-radius:50%;background:#fff;color:#0A1B4D;font-size:26px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:3px solid #DCE9FF;overflow:hidden}
+.coach-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.hugh-avatar img{object-position:center 28%}
+.dan-avatar img{object-position:center 20%}
+.team-card h3{color:#fff;font-size:20px;margin-bottom:4px}
+.team-card .role{color:#DCE9FF;font-size:14px;font-weight:bold;text-transform:uppercase;margin-bottom:12px}
+.team-card p{color:#fff;font-size:15px;line-height:1.65;margin-bottom:0}
+.back-home{display:inline-block;background:#23477F;color:#fff;padding:12px 20px;border-radius:6px;font-weight:bold;text-decoration:none}
+.contact-dialog{position:fixed;inset:0;margin:auto;width:min(900px,92vw);max-width:none;max-height:90vh;max-height:90dvh;padding:54px 24px 24px;border:0;border-radius:16px;background:#fff;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.3)}
+.contact-dialog::backdrop{background:rgba(5,15,40,.72)}
+.contact-dialog h2{text-align:center;font-size:32px;color:#0A1B4D;margin-bottom:24px}
+.dialog-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#0A1B4D;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.contact-card{background:#23477F;color:#fff;border-radius:12px;padding:24px}
+.contact-card h3{color:#fff;font-size:21px;margin-bottom:12px}
+.contact-card p{color:#fff;font-size:16px;line-height:1.7;margin-bottom:18px}
+.contact-button{width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center}
+.contact-button svg{width:30px;height:30px}
+.contact-details{text-align:center;margin-top:24px;color:#444;font-size:16px;line-height:1.8}
+.contact-details strong{color:#0A1B4D}
+.contact-details a{color:#23477F;font-weight:bold}
+.footer{background:#0A1B4D;color:#DCE9FF;padding:40px 20px 20px}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.footer-logo{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.footer-logo img{width:55px;height:55px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}
+.footer-logo h3{color:#fff;font-size:18px;line-height:1.2}
+.footer p{font-size:14px;line-height:1.6;color:#DCE9FF;margin-bottom:0}
+.footer h4{color:#fff;font-size:15px;margin-bottom:15px;text-transform:uppercase}
+.footer-service{display:block;margin:10px 0;font-size:14px}
+.footer a{color:#DCE9FF;display:block;margin:10px 0;font-size:14px;text-decoration:none}
+.footer-events-dropdown{margin:10px 0}
+.footer-events-dropdown summary{color:#DCE9FF;font-size:14px;cursor:pointer;list-style:none}
+.footer-events-dropdown summary::-webkit-details-marker{display:none}
+.footer-events-dropdown summary::after{content:" \25BE";font-size:11px}
+.footer-events-dropdown summary:focus-visible{outline:2px solid #DCE9FF;outline-offset:3px}
+.footer-events-menu{padding-left:12px}
+.footer-events-menu a{margin:8px 0}
+.footer a.active{color:#fff;font-weight:bold}
+.copy{max-width:1100px;margin:30px auto 0;border-top:1px solid rgba(255,255,255,.2);padding-top:15px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.floating-chess-piece{position:fixed;color:#87CEEB;opacity:.15;pointer-events:none;animation:float 3s ease-in-out infinite}
+.floating-knight{top:180px;right:30px;font-size:60px}
+.floating-rook{top:450px;left:30px;font-size:50px;animation-duration:4s}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.whatsapp-float svg{width:32px;height:32px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@media(max-width:800px){.team-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:center;text-align:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}.brand{font-size:21px}main{margin:40px auto}section{padding:24px}h1{font-size:26px}.footer-grid{grid-template-columns:1fr}.copy{flex-direction:column}}
+@media(max-width:800px){.topbar{flex-direction:column;gap:16px;padding:20px 16px}.brand{font-size:clamp(17px,5.3vw,21px);max-width:100%;white-space:nowrap}.topbar nav{width:100%;flex-wrap:wrap;justify-content:center;column-gap:16px;row-gap:12px;margin-top:0}.nav-dropdown-menu{left:50%;width:max-content;min-width:0;max-width:calc(100vw - 32px);transform:translateX(-50%)}}
+.menu-toggle{display:none;width:44px;height:44px;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.55);border-radius:8px;background:transparent;cursor:pointer}
+.menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:#fff}
+.menu-toggle:focus-visible{outline:2px solid #87CEEB;outline-offset:3px}
+@media(max-width:1023px){.topbar{position:relative;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px}.brand{font-size:clamp(17px,5.3vw,21px);max-width:calc(100% - 60px);white-space:nowrap}.menu-toggle{display:flex}.topbar nav{display:none;flex-basis:100%;width:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0;padding:8px 0 0}.topbar.menu-open nav{display:flex}.topbar nav a{padding:12px 8px}.nav-dropdown{display:block}.nav-dropdown summary{padding:12px 8px}.nav-dropdown-menu{position:static;transform:none;width:auto;min-width:0;max-width:none;padding:0 0 0 16px;box-shadow:none;background:transparent}.nav-dropdown-menu a{padding:10px 8px}}
+@media(max-width:800px){.coach-avatar img{width:100%;height:100%;object-fit:cover;object-position:center}}
+</style>
+</head>
+<body>
+<div class="topbar">
+<span class="brand">Vida Strategic Chess Centre</span>
+<button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav id="primary-navigation" aria-label="Main navigation"><a href="/">Home</a><a href="/about/" aria-current="page">About</a><details class="nav-dropdown"><summary>Events</summary><div class="nav-dropdown-menu"><a href="/past-events/">Past Events</a><a href="/upcoming-events/">Upcoming</a></div></details><a href="/classroom/">Classroom</a><a href="#" id="contactUsLink">Contact Us</a><a href="/gallery/">Gallery</a></nav>
+</div>
+<main>
+<section>
+<h1>About Vida</h1>
+<p>Vida Strategic Chess Centre is a chess academy in Eldoret City on a mission to transform lives through chess.</p>
+<p>We train young champions from beginner to advanced in schools, groups, and private sessions. We don't just teach how pieces move. We build thinkers, leaders, and champions who think before they move, in chess and in life.</p>
+<h2>Our Motto</h2>
+<p>Chess Transforming Lives</p>
+<h2>Our Mission</h2>
+<p>To make every child a confident thinker.</p>
+<h2>Our Vision</h2>
+<p>To see a Kenyan chess champion from Vida on the world stage.</p>
+<h2>Our Team</h2>
+<p class="team-intro">At Vida, every coach teaches the same way: patient, fun, and focused on building confidence-not just winning games. Our coaching team is led by 3 senior coaches:</p>
+<div class="team-grid">
+<article class="team-card">
+<div class="coach-avatar hugh-avatar"><img src="Hugh logo.jpg.jpeg" alt="Hugh Misiko, Head Coach" loading="lazy"></div>
+<h3>Hugh Misiko</h3>
+<p class="role">Head Coach</p>
+<p>Coach Hugh leads all programs, trains the club's elite team, and designs the curriculum from beginner to advanced.</p>
+</article>
+<article class="team-card">
+<div class="coach-avatar"><img src="Jonathan.jpg.jpeg" alt="Jonathan Omollo, Assistant Coach" loading="lazy"></div>
+<h3>Jonathan Omollo</h3>
+<p class="role">Assistant Coach</p>
+<p>Coach Jonathan works closely with the other coaches to ensure smooth and efficient learning. He also oversees the school programs.</p>
+</article>
+<article class="team-card">
+<div class="coach-avatar dan-avatar"><img src="Dan logo.jpg.jpeg" alt="Dan Muli, Coach" loading="lazy"></div>
+<h3>Dan Muli</h3>
+<p class="role">Coach</p>
+<p>Coach Dan supports group training and practice sessions at Vida. As a teacher by profession, he brings valuable skills that help build focus and knowledge retention in children. He is in charge when children travel outside Eldoret for events.</p>
+</article>
+</div>
+<a class="back-home" href="/">Back to Home</a>
+</section>
+</main>
+<div class="footer">
+<div class="footer-grid">
+<div class="footer-col">
+<div class="footer-logo"><img src="logo.jpg.jpg" alt="Vida Chess Academy"><h3>Vida Strategic<br>Chess Centre</h3></div>
+<p>Nurturing young chess champions in Kenya through innovative training programs for all ages and skill levels.</p>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<a href="/">Home</a><a href="/about/" class="active">About Us</a><details class="footer-events-dropdown"><summary>Events</summary><div class="footer-events-menu"><a href="/past-events/">Past Events</a><a href="/upcoming-events/">Upcoming</a></div></details><a href="/gallery/">Gallery</a><a href="#" id="footerContactUs">Contact</a>
+</div>
+<div class="footer-col">
+<h4>Our Services</h4>
+<span class="footer-service">Online Classes</span><span class="footer-service">Chess in Schools</span><span class="footer-service">Group Sessions</span><span class="footer-service">Private Lessons</span>
+</div>
+<div class="footer-col">
+<h4>Contact</h4>
+<p style="margin-top:10px">WhatsApp: +254 787 336 884</p><p style="margin-top:10px"><a href="mailto:info@vidachess.co.ke">info@vidachess.co.ke</a></p><p style="margin-top:10px">Eldoret, Kenya</p>
+</div>
+</div>
+<div class="copy"><span>© 2026 Vida Strategic Chess Centre. All Rights Reserved.</span><span>Chess Transforming Lives</span></div>
+</div>
+<a class="whatsapp-float" href="https://wa.me/254787336884?text=Hi%20Vida%20Chess!" aria-label="Chat with Vida on WhatsApp">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.2-4.4a8.2 8.2 0 1 1 15.5-3.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M8.2 7.9c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.5-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.4-.2-.9 0-1.6.3-2.1Z" fill="currentColor"/>
+</svg>
+</a>
+<div class="floating-chess-piece floating-knight" aria-hidden="true">♞</div>
+<div class="floating-chess-piece floating-rook" aria-hidden="true">♜</div>
+<dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+<button class="dialog-close" type="button" id="closeContactDialog" aria-label="Close contact details">&times;</button>
+<h2 id="contactDialogTitle">Contact Vida Chess</h2>
+<div class="contact-grid">
+<article class="contact-card">
+<h3>For Parents</h3>
+<p>Want your child to join Vida? We run fun, structured chess sessions for kids of all ages from 5-18 years. Beginners are also welcome.</p>
+<a class="contact-button" href="https://wa.me/254787336884?text=Hi%20Vida%20Chess!%20I%20want%20to%20join%20my%20child." target="_blank" rel="noopener" aria-label="Chat with Vida on WhatsApp for parent enquiries">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.2-4.4a8.2 8.2 0 1 1 15.5-3.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.9c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.5-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.4-.2-.9 0-1.6.3-2.1Z" fill="currentColor"/></svg>
+</a>
+</article>
+<article class="contact-card">
+<h3>For Schools</h3>
+<p>Want a chess programme in your school? We handle everything-coaches, curriculum, chess boards, and practice tournaments. Your school gets a ready-to-run club that parents love.</p>
+<a class="contact-button" href="https://wa.me/254787336884?text=Hi%20Vida%20Chess!%20I%20want%20a%20chess%20programme%20for%20our%20school." target="_blank" rel="noopener" aria-label="Chat with Vida on WhatsApp for school enquiries">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.2-4.4a8.2 8.2 0 1 1 15.5-3.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.9c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.5-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.4-.2-.9 0-1.6.3-2.1Z" fill="currentColor"/></svg>
+</a>
+</article>
+</div>
+<p class="contact-details"><strong>For any inquiries, contact us on:</strong><br>
++254 714 860461 &nbsp; +254 727 466 258<br>
+<strong>WhatsApp:</strong> +254 787 336 884<br>
+<strong>Email:</strong> <a href="mailto:info@vidachess.co.ke">info@vidachess.co.ke</a></p>
+</dialog>
+<script>
+(() => {
+  const header = document.querySelector('.topbar');
+  const menuToggle = header.querySelector('.menu-toggle');
+  const navigation = header.querySelector('#primary-navigation');
+
+  function setMenuOpen(isOpen) {
+    header.classList.toggle('menu-open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  }
+
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  navigation.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1023) setMenuOpen(false);
+  });
+
+  document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
+    let pointerIsHovering = false;
+    const summary = dropdown.querySelector('summary');
+
+    dropdown.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      pointerIsHovering = true;
+      dropdown.open = true;
+    });
+    dropdown.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      pointerIsHovering = false;
+      dropdown.open = false;
+    });
+    summary.addEventListener('click', (event) => {
+      if (pointerIsHovering) {
+        event.preventDefault();
+        dropdown.open = true;
+      }
+    });
+  });
+
+  const contactDialog = document.getElementById('contactDialog');
+  const closeContactDialog = document.getElementById('closeContactDialog');
+  navigation.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (link && link.id === 'contactUsLink') {
+      event.preventDefault();
+      contactDialog.showModal();
+    }
+  });
+  ['footerContactUs'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', (event) => {
+      event.preventDefault();
+      contactDialog.showModal();
+    });
+  });
+  closeContactDialog.addEventListener('click', () => contactDialog.close());
+  contactDialog.addEventListener('click', (event) => {
+    if (event.target === contactDialog) contactDialog.close();
+  });
+})();
+</script>
+</body>
+</html>
