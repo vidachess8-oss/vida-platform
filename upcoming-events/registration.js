@@ -42,7 +42,8 @@ async function updateRegistrationAvailability() {
       const days = Math.floor(seconds / 86400);
       const hours = Math.floor((seconds % 86400) / 3600);
       const minutes = Math.floor((seconds % 3600) / 60);
-      registrationCountdown.textContent = `Registration closes on 28 January 2027 at 6:00 p.m. Kenya time. Time remaining: ${days}d ${hours}h ${minutes}m ${seconds % 60}s.`;
+      const formatUnit = (value, unit) => `${value} ${unit}${value === 1 ? '' : 's'}`;
+      registrationCountdown.textContent = `Registration closes in: ${formatUnit(days, 'day')}, ${formatUnit(hours, 'hour')}, ${formatUnit(minutes, 'minute')}, ${formatUnit(seconds % 60, 'second')}.`;
       registrationContent.hidden = false;
     }
 

@@ -61,9 +61,9 @@ test('shows a countdown and closes the form at the deadline', async () => {
   const page = createPage('2027-01-28T14:59:58.000Z');
   await new Promise(setImmediate);
   assert.equal(page.content.hidden, false);
-  assert.match(page.countdown.textContent, /0d 0h 0m 2s/);
+  assert.equal(page.countdown.textContent, 'Registration closes in: 0 days, 0 hours, 0 minutes, 2 seconds.');
   page.advance(1000);
-  assert.match(page.countdown.textContent, /0d 0h 0m 1s/);
+  assert.equal(page.countdown.textContent, 'Registration closes in: 0 days, 0 hours, 0 minutes, 1 second.');
   page.advance(1000);
   assert.equal(page.content.hidden, true);
   assert.match(page.countdown.textContent, /Registration is closed/);
