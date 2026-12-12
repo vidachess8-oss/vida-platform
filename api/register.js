@@ -39,7 +39,7 @@ function readRegistration(body) {
     clubSchool: typeof data.clubSchool === 'string' ? data.clubSchool.trim() : '',
     category: typeof data.category === 'string' ? data.category : '',
     phoneNumber: typeof data.phoneNumber === 'string' ? data.phoneNumber.trim() : '',
-    mpesaCode: typeof data.mpesaCode === 'string' ? data.mpesaCode.trim().toUpperCase() : ''
+    mpesaCode: typeof data.mpesaCode === 'string' ? data.mpesaCode.trim() : ''
   };
 
   if (registration.playerName.length < 2 || registration.playerName.length > 120) {
@@ -74,8 +74,8 @@ function readRegistration(body) {
   ) {
     return { error: 'Enter a valid phone number.' };
   }
-  if (!/^[A-Z0-9]{5,30}$/.test(registration.mpesaCode)) {
-    return { error: 'Enter a valid M-Pesa transaction code.' };
+  if (!registration.mpesaCode) {
+    return { error: 'Enter your M-Pesa transaction code or message.' };
   }
 
   return { registration };

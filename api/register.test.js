@@ -90,6 +90,13 @@ test('rejects invalid registration fields', async () => {
   }));
   assert.equal(invalidClubResponse.statusCode, 400);
   assert.equal(invalidClubResponse.body.error, 'Enter a club or school name up to 120 characters.');
+
+  const emptyMpesaResponse = await invoke(createRequest('POST', {
+    ...validRegistration,
+    mpesaCode: ' \n '
+  }));
+  assert.equal(emptyMpesaResponse.statusCode, 400);
+  assert.equal(emptyMpesaResponse.body.error, 'Enter your M-Pesa transaction code or message.');
 });
 
 test('reports missing Google Sheets configuration', async (t) => {
@@ -132,7 +139,7 @@ test('appends a validated registration to Sheet1 and keeps club or school option
   assert.ok(Number.isFinite(Date.parse(timestamp)));
   assert.deepEqual(
     [playerName, gender, dateOfBirth, fideId, category, phoneNumber, mpesaCode, clubSchool],
-    ['Test Player', 'Female', '1995-01-10', '0', 'Open section', '+254 712 345 678', 'ABC12345', 'Test Chess Club']
+    ['Test Player', 'Female', '1995-01-10', '0', 'Open section', '+254 712 345 678', 'abc12345', 'Test Chess Club']
   );
 
   const registrationWithoutClub = { ...validRegistration };
@@ -140,6 +147,18 @@ test('appends a validated registration to Sheet1 and keeps club or school option
   const optionalResponse = await invoke(createRequest('POST', registrationWithoutClub));
   assert.equal(optionalResponse.statusCode, 201);
   assert.equal(JSON.parse(sheetRequests[1].options.body).values[0][8], '');
+
+  const message = 'Payment received: ab123 (KSh 1,500).\nThank you.';
+  const messageResponse = await invoke(createRequest('POST', {
+    ...validRegistration,
+    mpesaCode: `  ${message}  `
+  }));
+  assert.equal(messageResponse.statusCode, 201);
+  assert.equal(JSON.parse(sheetRequests[2].options.body).values[0][7], message);
+
+  const numericResponse = await invoke(createRequest('POST', { ...validRegistration, mpesaCode: '7' }));
+  assert.equal(numericResponse.statusCode, 201);
+  assert.equal(JSON.parse(sheetRequests[3].options.body).values[0][7], '7');
 });
 
 test('accepts a complete Google service account JSON as the private key configuration', async (t) => {
