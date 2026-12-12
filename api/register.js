@@ -4,7 +4,6 @@ const SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const SHEETS_API_URL = 'https://sheets.googleapis.com/v4/spreadsheets';
 const REGISTRATION_DEADLINE = Date.parse('2027-01-28T18:00:00+03:00');
-const REGISTRATION_PAUSED = true;
 const CATEGORIES = new Set([
   'Open section',
   'Ladies section',
@@ -143,9 +142,6 @@ async function getGoogleAccessToken() {
 }
 
 module.exports = async function register(req, res) {
-  if (REGISTRATION_PAUSED && (req.method === 'GET' || req.method === 'POST')) {
-    return respond(res, 503, { error: 'Registration is temporarily paused for an update. Please try again shortly.' });
-  }
   if (req.method === 'GET') {
     return respond(res, 200, {
       deadline: new Date(REGISTRATION_DEADLINE).toISOString(),
@@ -181,9 +177,32 @@ module.exports = async function register(req, res) {
 
   try {
     const accessToken = await getGoogleAccessToken();
+    const spreadsheetUrl = `${SHEETS_API_URL}/${encodeURIComponent(spreadsheetId)}`;
+    const headersResponse = await fetch(
+      `${spreadsheetUrl}/values/${encodeURIComponent('Sheet1!E1:I1')}`,
+      { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
+    if (!headersResponse.ok) {
+      throw new Error(`Google Sheets could not read registration headings (${headersResponse.status}).`);
+    }
+    const headerData = await headersResponse.json();
+    const headers = headerData.values && headerData.values[0];
+    const columnValues = new Map([
+      ['fide id', registration.fideId],
+      ['category', registration.category],
+      ['phone number', registration.phoneNumber],
+      ['m-pesa code', registration.mpesaCode],
+      ['chess club/school', registration.clubSchool]
+    ]);
+    if (!Array.isArray(headers) || headers.length !== columnValues.size ||
+        headers.some((header) => typeof header !== 'string') ||
+        new Set(headers.map((header) => header.trim().toLowerCase())).size !== columnValues.size ||
+        headers.some((header) => !columnValues.has(header.trim().toLowerCase()))) {
+      throw new Error('Google Sheets registration headings do not match the expected columns.');
+    }
     const range = encodeURIComponent('Sheet1!A:I');
     const response = await fetch(
-      `${SHEETS_API_URL}/${encodeURIComponent(spreadsheetId)}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+      `${spreadsheetUrl}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
       {
         method: 'POST',
         headers: {
@@ -197,11 +216,7 @@ module.exports = async function register(req, res) {
             registration.playerName,
             registration.gender,
             registration.dateOfBirth,
-            registration.fideId,
-            registration.category,
-            registration.phoneNumber,
-            registration.mpesaCode,
-            registration.clubSchool
+            ...headers.map((header) => columnValues.get(header.trim().toLowerCase()))
           ]]
         })
       }
