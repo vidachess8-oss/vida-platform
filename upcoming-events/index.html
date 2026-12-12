@@ -64,6 +64,9 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 .registration-status{min-height:1.5em;margin:0!important;color:#176B3A!important}
 .registration-status[data-state="error"]{color:#A32020!important}
 .registration-status[data-state="pending"]{color:#444!important}
+.registration-confirmation{position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 32px));max-height:90vh;padding:28px;border:0;border-radius:12px;background:#fff;box-shadow:0 18px 60px rgba(0,0,0,.3);text-align:center}
+.registration-confirmation::backdrop{background:rgba(5,15,40,.72)}
+.registration-confirmation h2{color:#0A1B4D;font-size:24px}
 .empty-state{background:#fff;border-radius:12px;padding:24px;color:#0A1B4D;font-weight:bold;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 .empty-state p{margin-bottom:14px}
 .past-events-link{display:inline-block;background:#0A1B4D;color:#fff;font-weight:bold;padding:12px 18px;border-radius:6px}
@@ -222,6 +225,11 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 <button class="register-button registration-submit" type="submit">Submit registration</button>
 </form>
 </div>
+<dialog class="registration-confirmation" id="registrationConfirmation" aria-labelledby="registrationConfirmationTitle">
+<h2 id="registrationConfirmationTitle">You have successfully registered!</h2>
+<p>Your registration has been received. Thank you!</p>
+<form method="dialog"><button class="registration-submit" type="submit">OK</button></form>
+</dialog>
 </section>
 <div class="empty-state" id="emptyUpcomingEvents">
 <p role="status">No upcoming events for now.</p>

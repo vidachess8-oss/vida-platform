@@ -133,12 +133,13 @@ test('appends a validated registration to Sheet1', async (t) => {
   process.env.GOOGLE_SHEETS_PRIVATE_KEY = keyPair.privateKey.export({ type: 'pkcs8', format: 'pem' });
 
   const sheetRequests = [];
+  let sheetAvailable = true;
   global.fetch = async (url, options) => {
     if (String(url) === 'https://oauth2.googleapis.com/token') {
       return { ok: true, json: async () => ({ access_token: 'test-access-token' }) };
     }
     sheetRequests.push({ url: String(url), options });
-    return { ok: true };
+    return { ok: sheetAvailable, status: sheetAvailable ? 200 : 503 };
   };
 
   const response = await invoke(createRequest('POST', validRegistration));
@@ -167,11 +168,15 @@ test('appends a validated registration to Sheet1', async (t) => {
   assert.equal(numericResponse.statusCode, 201);
   assert.equal(JSON.parse(sheetRequests[2].options.body).values[0][7], '7');
 
+  sheetAvailable = false;
+  const failedResponse = await invoke(createRequest('POST', validRegistration));
+  assert.equal(failedResponse.statusCode, 502);
+
   t.mock.timers.tick(1);
   const closedResponse = await invoke(createRequest('POST', validRegistration));
   assert.equal(closedResponse.statusCode, 410);
   assert.match(closedResponse.body.error, /Registration is closed/);
-  assert.equal(sheetRequests.length, 3);
+  assert.equal(sheetRequests.length, 4);
 });
 
 test('accepts a complete Google service account JSON as the private key configuration', async (t) => {

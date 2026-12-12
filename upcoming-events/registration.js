@@ -3,6 +3,7 @@ const registrationSubmit = registrationForm.querySelector('.registration-submit'
 const registrationStatus = document.getElementById('registrationStatus');
 const registrationCountdown = document.getElementById('registrationCountdown');
 const registrationContent = document.getElementById('registrationContent');
+const registrationConfirmation = document.getElementById('registrationConfirmation');
 const closedMessage = 'Registration is closed. The deadline was 28 January 2027 at 6:00 p.m. Kenya time.';
 let countdownInterval;
 let registrationClosed = false;
@@ -72,6 +73,7 @@ registrationForm.addEventListener('submit', async (event) => {
   registrationSubmit.disabled = true;
   registrationStatus.dataset.state = 'pending';
   registrationStatus.textContent = 'Submitting your registration...';
+  let registrationSaved = false;
 
   try {
     const response = await fetch('/api/register', {
@@ -86,10 +88,16 @@ registrationForm.addEventListener('submit', async (event) => {
       registrationStatus.textContent = result.error || 'We could not submit your registration. Please try again.';
       return;
     }
+    if (response.status !== 201) {
+      registrationStatus.dataset.state = 'error';
+      registrationStatus.textContent = 'We could not confirm your registration. Please contact the event organizers before submitting again.';
+      return;
+    }
 
     registrationForm.reset();
     registrationStatus.dataset.state = 'success';
     registrationStatus.textContent = 'Your registration has been received. Thank you!';
+    registrationSaved = true;
   } catch (error) {
     console.error('Registration submission failed:', error);
     registrationStatus.dataset.state = 'error';
@@ -97,4 +105,5 @@ registrationForm.addEventListener('submit', async (event) => {
   } finally {
     registrationSubmit.disabled = false;
   }
+  if (registrationSaved) registrationConfirmation.showModal();
 });
