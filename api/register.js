@@ -3,6 +3,7 @@ const crypto = require('node:crypto');
 const SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const SHEETS_API_URL = 'https://sheets.googleapis.com/v4/spreadsheets';
+const REGISTRATION_DEADLINE = Date.parse('2027-01-28T18:00:00+03:00');
 const CATEGORIES = new Set([
   'Open section',
   'Ladies section',
@@ -141,8 +142,14 @@ async function getGoogleAccessToken() {
 }
 
 module.exports = async function register(req, res) {
+  if (req.method === 'GET') {
+    return respond(res, 200, {
+      deadline: new Date(REGISTRATION_DEADLINE).toISOString(),
+      serverTime: new Date().toISOString()
+    });
+  }
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return respond(res, 405, { error: 'Method not allowed.' });
   }
 
@@ -150,6 +157,10 @@ module.exports = async function register(req, res) {
   const protocol = (req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
   if (!host || req.headers.origin !== `${protocol}://${host}`) {
     return respond(res, 403, { error: 'Submit registrations from the Vida Chess website.' });
+  }
+
+  if (Date.now() >= REGISTRATION_DEADLINE) {
+    return respond(res, 410, { error: 'Registration is closed. The deadline was 28 January 2027 at 6:00 p.m. Kenya time.' });
   }
 
   const { registration, error } = readRegistration(req.body);

@@ -67,16 +67,21 @@ function restoreEnvironment(t) {
   });
 }
 
+function setRegistrationTime(t, time = '2026-12-12T10:00:00Z') {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(time) });
+}
+
 test('rejects unsupported methods and cross-origin submissions', async () => {
-  const methodResponse = await invoke(createRequest('GET'));
+  const methodResponse = await invoke(createRequest('PUT'));
   assert.equal(methodResponse.statusCode, 405);
-  assert.equal(methodResponse.headers.Allow, 'POST');
+  assert.equal(methodResponse.headers.Allow, 'GET, POST');
 
   const originResponse = await invoke(createRequest('POST', validRegistration, 'https://other.test'));
   assert.equal(originResponse.statusCode, 403);
 });
 
-test('rejects invalid registration fields', async () => {
+test('rejects invalid registration fields', async (t) => {
+  setRegistrationTime(t);
   const response = await invoke(createRequest('POST', {
     ...validRegistration,
     dateOfBirth: '2099-01-01'
@@ -106,6 +111,7 @@ test('rejects invalid registration fields', async () => {
 });
 
 test('reports missing Google Sheets configuration', async (t) => {
+  setRegistrationTime(t);
   restoreEnvironment(t);
   for (const key of ENVIRONMENT_KEYS) delete process.env[key];
 
@@ -114,6 +120,7 @@ test('reports missing Google Sheets configuration', async (t) => {
 });
 
 test('appends a validated registration to Sheet1', async (t) => {
+  setRegistrationTime(t, '2027-01-28T14:59:59.999Z');
   restoreEnvironment(t);
   const originalFetch = global.fetch;
   t.after(() => {
@@ -159,9 +166,16 @@ test('appends a validated registration to Sheet1', async (t) => {
   const numericResponse = await invoke(createRequest('POST', { ...validRegistration, mpesaCode: '7' }));
   assert.equal(numericResponse.statusCode, 201);
   assert.equal(JSON.parse(sheetRequests[2].options.body).values[0][7], '7');
+
+  t.mock.timers.tick(1);
+  const closedResponse = await invoke(createRequest('POST', validRegistration));
+  assert.equal(closedResponse.statusCode, 410);
+  assert.match(closedResponse.body.error, /Registration is closed/);
+  assert.equal(sheetRequests.length, 3);
 });
 
 test('accepts a complete Google service account JSON as the private key configuration', async (t) => {
+  setRegistrationTime(t);
   restoreEnvironment(t);
   const originalFetch = global.fetch;
   t.after(() => {
@@ -183,4 +197,15 @@ test('accepts a complete Google service account JSON as the private key configur
 
   const response = await invoke(createRequest('POST', validRegistration));
   assert.equal(response.statusCode, 201);
+});
+
+test('returns the deadline and server time without caching', async (t) => {
+  setRegistrationTime(t, '2027-01-28T14:59:59.999Z');
+  const response = await invoke(createRequest('GET'));
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.headers['Cache-Control'], 'no-store');
+  assert.deepEqual(response.body, {
+    deadline: '2027-01-28T15:00:00.000Z',
+    serverTime: '2027-01-28T14:59:59.999Z'
+  });
 });

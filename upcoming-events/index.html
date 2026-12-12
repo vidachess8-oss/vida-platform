@@ -147,7 +147,7 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 </section>
 <section>
 <h3>Registration deadline</h3>
-<p>28 January 2027</p>
+<p>28 January 2027 at 6:00 p.m. Kenya time</p>
 </section>
 </div>
 <a class="register-button" href="/upcoming-events/#registration">Register now</a>
@@ -156,6 +156,10 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 </article>
 <section class="event-card registration-card" id="registration" aria-labelledby="registration-title">
 <h2 id="registration-title">Register for the championship</h2>
+<p id="registrationCountdown" aria-live="off">Checking registration availability...</p>
+<noscript><p>Please enable JavaScript to check registration availability and register.</p></noscript>
+<p class="registration-status" id="registrationStatus" role="status" aria-live="polite"></p>
+<div id="registrationContent" hidden>
 <div class="payment-instructions">
 <h3>M-Pesa payment instructions</h3>
 <ol>
@@ -214,8 +218,8 @@ h1{color:#0A1B4D;font-size:32px;margin-bottom:24px}
 </div>
 <p class="registration-privacy form-field-full">Your details will be shared with the event organizers for tournament registration.</p>
 <button class="register-button registration-submit" type="submit">Submit registration</button>
-<p class="registration-status form-field-full" id="registrationStatus" role="status" aria-live="polite"></p>
 </form>
+</div>
 </section>
 <div class="empty-state" id="emptyUpcomingEvents">
 <p role="status">No upcoming events for now.</p>
@@ -351,40 +355,7 @@ contactDialog.addEventListener('click', (event) => {
   if (event.target === contactDialog) contactDialog.close();
 });
 
-const registrationForm = document.getElementById('registrationForm');
-const registrationSubmit = registrationForm.querySelector('.registration-submit');
-const registrationStatus = document.getElementById('registrationStatus');
-
-registrationForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  registrationSubmit.disabled = true;
-  registrationStatus.dataset.state = 'pending';
-  registrationStatus.textContent = 'Submitting your registration...';
-
-  try {
-    const response = await fetch('/api/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(registrationForm).entries()))
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      registrationStatus.dataset.state = 'error';
-      registrationStatus.textContent = result.error || 'We could not submit your registration. Please try again.';
-      return;
-    }
-
-    registrationForm.reset();
-    registrationStatus.dataset.state = 'success';
-    registrationStatus.textContent = 'Your registration has been received. Thank you!';
-  } catch (error) {
-    console.error('Registration submission failed:', error);
-    registrationStatus.dataset.state = 'error';
-    registrationStatus.textContent = 'We could not reach the registration service. Please try again later.';
-  } finally {
-    registrationSubmit.disabled = false;
-  }
-});
 </script>
+<script src="/upcoming-events/registration.js"></script>
 </body>
 </html>

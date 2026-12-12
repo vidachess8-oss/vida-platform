@@ -1,0 +1,100 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+const vm = require('node:vm');
+
+const script = fs.readFileSync(path.join(__dirname, 'registration.js'), 'utf8');
+
+function createPage(serverTime, postResponse) {
+  const submit = { disabled: false };
+  const status = { dataset: {}, textContent: '' };
+  const countdown = { textContent: '' };
+  const content = { hidden: true };
+  let submitHandler;
+  let visibilityHandler;
+  let tick;
+  let elapsed = 0;
+  const form = {
+    querySelector: () => submit,
+    addEventListener: (event, handler) => { if (event === 'submit') submitHandler = handler; },
+    reset() {}
+  };
+  const elements = {
+    registrationForm: form,
+    registrationStatus: status,
+    registrationCountdown: countdown,
+    registrationContent: content
+  };
+  const context = {
+    document: {
+      getElementById: (id) => elements[id],
+      addEventListener: (event, handler) => { if (event === 'visibilitychange') visibilityHandler = handler; }
+    },
+    fetch: async (url, options) => {
+      if (options.method === 'POST') return postResponse;
+      return {
+        ok: true,
+        json: async () => ({ deadline: '2027-01-28T15:00:00.000Z', serverTime })
+      };
+    },
+    performance: { now: () => elapsed },
+    setInterval: (callback) => { tick = callback; return 1; },
+    clearInterval: () => { tick = undefined; },
+    FormData: class {
+      entries() { return [][Symbol.iterator](); }
+    },
+    console
+  };
+  vm.runInNewContext(script, context);
+  return {
+    content,
+    countdown,
+    status,
+    advance(milliseconds) { elapsed += milliseconds; if (tick) tick(); },
+    returnToPage(time) { serverTime = time; visibilityHandler(); },
+    submit() { return submitHandler({ preventDefault() {} }); }
+  };
+}
+
+test('shows a countdown and closes the form at the deadline', async () => {
+  const page = createPage('2027-01-28T14:59:58.000Z');
+  await new Promise(setImmediate);
+  assert.equal(page.content.hidden, false);
+  assert.match(page.countdown.textContent, /0d 0h 0m 2s/);
+  page.advance(1000);
+  assert.match(page.countdown.textContent, /0d 0h 0m 1s/);
+  page.advance(1000);
+  assert.equal(page.content.hidden, true);
+  assert.match(page.countdown.textContent, /Registration is closed/);
+});
+
+test('shows the closed message to visitors arriving after the deadline', async () => {
+  const page = createPage('2027-01-28T15:00:00.000Z');
+  await new Promise(setImmediate);
+  assert.equal(page.content.hidden, true);
+  assert.match(page.countdown.textContent, /Registration is closed/);
+});
+
+test('rechecks the deadline when returning to the page', async () => {
+  const page = createPage('2027-01-28T14:59:58.000Z');
+  await new Promise(setImmediate);
+  assert.equal(page.content.hidden, false);
+  page.returnToPage('2027-01-28T15:00:00.000Z');
+  assert.equal(page.content.hidden, true);
+  await new Promise(setImmediate);
+  assert.match(page.countdown.textContent, /Registration is closed/);
+});
+
+test('shows the closed message when the server rejects a late submission', async () => {
+  const page = createPage('2027-01-28T14:59:59.000Z', {
+    ok: false,
+    status: 410,
+    json: async () => ({ error: 'Registration is closed.' })
+  });
+  await new Promise(setImmediate);
+  await page.submit();
+  assert.equal(page.content.hidden, true);
+  assert.match(page.countdown.textContent, /Registration is closed/);
+  assert.equal(page.status.textContent, 'Registration is closed.');
+});
