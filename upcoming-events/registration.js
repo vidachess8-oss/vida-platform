@@ -12,6 +12,7 @@ function closeRegistration() {
   registrationClosed = true;
   clearInterval(countdownInterval);
   registrationContent.hidden = true;
+  registrationCountdown.classList.remove('is-urgent');
   registrationCountdown.textContent = closedMessage;
 }
 
@@ -20,6 +21,7 @@ async function updateRegistrationAvailability() {
   const request = ++statusRequest;
   clearInterval(countdownInterval);
   registrationContent.hidden = true;
+  registrationCountdown.classList.remove('is-urgent');
   registrationCountdown.textContent = 'Checking registration availability...';
   try {
     const response = await fetch('/api/register', { cache: 'no-store' });
@@ -43,6 +45,7 @@ async function updateRegistrationAvailability() {
       const hours = Math.floor((seconds % 86400) / 3600);
       const minutes = Math.floor((seconds % 3600) / 60);
       const formatUnit = (value, unit) => `${value} ${unit}${value === 1 ? '' : 's'}`;
+      registrationCountdown.classList.toggle('is-urgent', seconds <= 10 * 86400);
       registrationCountdown.textContent = `Registration closes in: ${formatUnit(days, 'day')}, ${formatUnit(hours, 'hour')}, ${formatUnit(minutes, 'minute')}, ${formatUnit(seconds % 60, 'second')}.`;
       registrationContent.hidden = false;
     }

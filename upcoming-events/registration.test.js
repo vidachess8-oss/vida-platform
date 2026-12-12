@@ -9,7 +9,15 @@ const script = fs.readFileSync(path.join(__dirname, 'registration.js'), 'utf8');
 function createPage(serverTime, postResponse) {
   const submit = { disabled: false };
   const status = { dataset: {}, textContent: '' };
-  const countdown = { textContent: '' };
+  const classes = new Set();
+  const countdown = {
+    textContent: '',
+    classList: {
+      remove: (name) => classes.delete(name),
+      toggle: (name, enabled) => enabled ? classes.add(name) : classes.delete(name),
+      contains: (name) => classes.has(name)
+    }
+  };
   const content = { hidden: true };
   let submitHandler;
   let visibilityHandler;
@@ -57,6 +65,14 @@ function createPage(serverTime, postResponse) {
   };
 }
 
+test('marks the countdown urgent at 10 days remaining', async () => {
+  const page = createPage('2027-01-18T14:59:59.999Z');
+  await new Promise(setImmediate);
+  assert.equal(page.countdown.classList.contains('is-urgent'), false);
+  page.advance(1);
+  assert.equal(page.countdown.classList.contains('is-urgent'), true);
+});
+
 test('shows a countdown and closes the form at the deadline', async () => {
   const page = createPage('2027-01-28T14:59:58.000Z');
   await new Promise(setImmediate);
@@ -67,6 +83,7 @@ test('shows a countdown and closes the form at the deadline', async () => {
   page.advance(1000);
   assert.equal(page.content.hidden, true);
   assert.match(page.countdown.textContent, /Registration is closed/);
+  assert.equal(page.countdown.classList.contains('is-urgent'), false);
 });
 
 test('shows the closed message to visitors arriving after the deadline', async () => {
