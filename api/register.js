@@ -4,7 +4,6 @@ const SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const SHEETS_API_URL = 'https://sheets.googleapis.com/v4/spreadsheets';
 const REGISTRATION_DEADLINE = Date.parse('2027-01-28T18:00:00+03:00');
-const REGISTRATION_PAUSED = true;
 const CATEGORIES = new Set([
   'Open section',
   'Ladies section',
@@ -143,9 +142,6 @@ async function getGoogleAccessToken() {
 }
 
 module.exports = async function register(req, res) {
-  if (REGISTRATION_PAUSED && (req.method === 'GET' || req.method === 'POST')) {
-    return respond(res, 503, { error: 'Registration is temporarily paused for an update. Please try again shortly.' });
-  }
   if (req.method === 'GET') {
     return respond(res, 200, {
       deadline: new Date(REGISTRATION_DEADLINE).toISOString(),
