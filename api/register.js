@@ -62,7 +62,7 @@ function readRegistration(body) {
   if (!/^(?:0|\d{4,15})$/.test(registration.fideId)) {
     return { error: 'Enter a numeric FIDE ID, or 0 if you do not have one.' };
   }
-  if (registration.clubSchool.length > 120) {
+  if (!registration.clubSchool || registration.clubSchool.length > 120) {
     return { error: 'Enter a club or school name up to 120 characters.' };
   }
   if (!CATEGORIES.has(registration.category)) {

@@ -91,6 +91,12 @@ test('rejects invalid registration fields', async () => {
   assert.equal(invalidClubResponse.statusCode, 400);
   assert.equal(invalidClubResponse.body.error, 'Enter a club or school name up to 120 characters.');
 
+  for (const clubSchool of [undefined, '', '  \n  ']) {
+    const emptyClubResponse = await invoke(createRequest('POST', { ...validRegistration, clubSchool }));
+    assert.equal(emptyClubResponse.statusCode, 400);
+    assert.equal(emptyClubResponse.body.error, 'Enter a club or school name up to 120 characters.');
+  }
+
   const emptyMpesaResponse = await invoke(createRequest('POST', {
     ...validRegistration,
     mpesaCode: ' \n '
@@ -107,7 +113,7 @@ test('reports missing Google Sheets configuration', async (t) => {
   assert.equal(response.statusCode, 503);
 });
 
-test('appends a validated registration to Sheet1 and keeps club or school optional', async (t) => {
+test('appends a validated registration to Sheet1', async (t) => {
   restoreEnvironment(t);
   const originalFetch = global.fetch;
   t.after(() => {
@@ -142,23 +148,17 @@ test('appends a validated registration to Sheet1 and keeps club or school option
     ['Test Player', 'Female', '1995-01-10', '0', 'Open section', '+254 712 345 678', 'abc12345', 'Test Chess Club']
   );
 
-  const registrationWithoutClub = { ...validRegistration };
-  delete registrationWithoutClub.clubSchool;
-  const optionalResponse = await invoke(createRequest('POST', registrationWithoutClub));
-  assert.equal(optionalResponse.statusCode, 201);
-  assert.equal(JSON.parse(sheetRequests[1].options.body).values[0][8], '');
-
   const message = 'Payment received: ab123 (KSh 1,500).\nThank you.';
   const messageResponse = await invoke(createRequest('POST', {
     ...validRegistration,
     mpesaCode: `  ${message}  `
   }));
   assert.equal(messageResponse.statusCode, 201);
-  assert.equal(JSON.parse(sheetRequests[2].options.body).values[0][7], message);
+  assert.equal(JSON.parse(sheetRequests[1].options.body).values[0][7], message);
 
   const numericResponse = await invoke(createRequest('POST', { ...validRegistration, mpesaCode: '7' }));
   assert.equal(numericResponse.statusCode, 201);
-  assert.equal(JSON.parse(sheetRequests[3].options.body).values[0][7], '7');
+  assert.equal(JSON.parse(sheetRequests[2].options.body).values[0][7], '7');
 });
 
 test('accepts a complete Google service account JSON as the private key configuration', async (t) => {
