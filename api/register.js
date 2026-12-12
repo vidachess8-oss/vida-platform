@@ -89,6 +89,24 @@ function base64Url(value) {
     .replace(/\//g, '_');
 }
 
+function readPrivateKey(value) {
+  const trimmed = value.trim();
+  if (trimmed.startsWith('{') || trimmed.startsWith('"')) {
+    let parsed;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch {
+      throw new Error('Google Sheets private key configuration is invalid JSON.');
+    }
+    const key = typeof parsed === 'string' ? parsed : parsed && parsed.private_key;
+    if (typeof key !== 'string' || !key.trim()) {
+      throw new Error('Google Sheets credentials contain no private key.');
+    }
+    return key.replace(/\\n/g, '\n');
+  }
+  return trimmed.replace(/\\n/g, '\n');
+}
+
 async function getGoogleAccessToken() {
   const now = Math.floor(Date.now() / 1000);
   const header = base64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
@@ -100,7 +118,7 @@ async function getGoogleAccessToken() {
     exp: now + 3600
   }));
   const unsignedToken = `${header}.${payload}`;
-  const privateKey = process.env.GOOGLE_SHEETS_PRIVATE_KEY.replace(/\\n/g, '\n');
+  const privateKey = readPrivateKey(process.env.GOOGLE_SHEETS_PRIVATE_KEY);
   const signature = crypto.createSign('RSA-SHA256').update(unsignedToken).sign(privateKey);
   const assertion = `${unsignedToken}.${base64Url(signature)}`;
   const response = await fetch(TOKEN_URL, {

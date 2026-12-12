@@ -141,3 +141,27 @@ test('appends a validated registration to Sheet1 and keeps club or school option
   assert.equal(optionalResponse.statusCode, 201);
   assert.equal(JSON.parse(sheetRequests[1].options.body).values[0][8], '');
 });
+
+test('accepts a complete Google service account JSON as the private key configuration', async (t) => {
+  restoreEnvironment(t);
+  const originalFetch = global.fetch;
+  t.after(() => {
+    global.fetch = originalFetch;
+  });
+
+  const keyPair = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const privateKey = keyPair.privateKey.export({ type: 'pkcs8', format: 'pem' });
+  process.env.GOOGLE_SHEETS_SPREADSHEET_ID = 'test-spreadsheet';
+  process.env.GOOGLE_SHEETS_CLIENT_EMAIL = 'registrations@example.test';
+  process.env.GOOGLE_SHEETS_PRIVATE_KEY = JSON.stringify({ private_key: privateKey });
+
+  global.fetch = async (url) => {
+    if (String(url) === 'https://oauth2.googleapis.com/token') {
+      return { ok: true, json: async () => ({ access_token: 'test-access-token' }) };
+    }
+    return { ok: true };
+  };
+
+  const response = await invoke(createRequest('POST', validRegistration));
+  assert.equal(response.statusCode, 201);
+});
